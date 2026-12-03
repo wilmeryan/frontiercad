@@ -5,11 +5,11 @@ from typing import ClassVar
 
 import cadquery as cq
 import pytest
-from frontiercad_hard.milling import Millable
 from pydantic import JsonValue, ValidationError
 
 from conftest import ShapeWriter
 from frontiercad.verifiers import CheckResult
+from frontiercad_hard.milling import Millable
 
 
 class TestMillable:
