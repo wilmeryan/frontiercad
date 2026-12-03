@@ -26,10 +26,7 @@ import math
 from collections.abc import Mapping
 from pathlib import Path
 
-import frontiercad_hard.loads as _loads
 import numpy as np
-from frontiercad_hard.gearbox import SceneParams, load_scene
-from frontiercad_hard.milling import AXIS_DIRECTIONS, reached_from
 from OCP.BRep import BRep_Tool
 from OCP.BRepAdaptor import BRepAdaptor_Curve, BRepAdaptor_Surface
 from OCP.BRepClass3d import BRepClass3d_SolidClassifier
@@ -46,8 +43,11 @@ from OCP.TopTools import TopTools_IndexedDataMapOfShapeListOfShape
 from pydantic import Field, JsonValue
 from scipy import ndimage
 
+import frontiercad_hard.loads as _loads
 from frontiercad.geometry.model import SolidModel
 from frontiercad.verifiers.base import CheckResult, Verifier
+from frontiercad_hard.gearbox import SceneParams, load_scene
+from frontiercad_hard.milling import AXIS_DIRECTIONS, reached_from
 
 Array = np.ndarray
 

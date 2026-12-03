@@ -4,10 +4,10 @@
 from __future__ import annotations
 
 import cadquery as cq
-from frontiercad_hard.doweled import DowelParams, analyse, find_pins
-from frontiercad_hard.gearbox import signature
 
 from frontiercad.geometry.model import SolidModel
+from frontiercad_hard.doweled import DowelParams, analyse, find_pins
+from frontiercad_hard.gearbox import signature
 
 PARAMS = DowelParams.model_validate({"fixed": "fixed.step", "catalogue": "catalogue.json", "pins": "pins.json",
                                      "shafts": [{"name": "s", "point": [0, 0, 0], "direction": [0, 0, 1], "speed_rpm": 1, "forces": []}]})  # fmt: skip

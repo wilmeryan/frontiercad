@@ -7,6 +7,8 @@ from pathlib import Path
 
 import cadquery as cq
 import pytest
+
+from conftest import ShapeWriter
 from frontiercad_hard.real_assembly import (
     FastenersDrivable,
     Mesh,
@@ -17,8 +19,6 @@ from frontiercad_hard.real_assembly import (
     screw_head,
     thin_wall_area,
 )
-
-from conftest import ShapeWriter
 
 W = cq.Workplane
 

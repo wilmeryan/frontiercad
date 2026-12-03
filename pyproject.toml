@@ -82,6 +82,10 @@ extend-exclude = ["samples", "hard/tasks", "hard/demo"]
 select = ["E", "F", "W", "I", "N", "UP", "B", "A", "C4", "SIM", "PTH", "RUF", "S", "T20", "ANN"]
 ignore = ["S101"]
 
+[tool.ruff.lint.isort]
+# hard/verifiers is put on the path at run time, so say what it holds.
+known-first-party = ["frontiercad", "frontiercad_hard"]
+
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["S", "ANN401"]
 # The hard tasks' checks are numeric code written to a longer line; only the length is waived.

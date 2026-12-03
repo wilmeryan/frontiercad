@@ -29,14 +29,14 @@ from collections.abc import Mapping
 from pathlib import Path
 
 import numpy as np
-from frontiercad_hard.fabricated import flat_faces
-from frontiercad_hard.gearbox import SAME_PART, SceneParams, _pose, load_scene, signature
 from numpy.typing import NDArray
 from pydantic import Field, JsonValue
 
 from frontiercad.geometry.model import SolidModel
 from frontiercad.tasks.models import FileName
 from frontiercad.verifiers.base import CandidateError, CheckResult, Verifier
+from frontiercad_hard.fabricated import flat_faces
+from frontiercad_hard.gearbox import SAME_PART, SceneParams, _pose, load_scene, signature
 
 Array = NDArray[np.float64]
 
