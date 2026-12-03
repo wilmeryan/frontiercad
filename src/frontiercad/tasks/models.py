@@ -66,7 +66,7 @@ class Task(BaseModel):
         """A task that allows ``analyse`` allows ``analysis_result`` too: an analysis the
         agent did not wait for can be collected in no other way."""
         if isinstance(data, dict):
-            allowed = list(data.get("tool_allowlist") or ())
+            allowed: list[object] = list(data.get("tool_allowlist") or ())
             if "analyse" in allowed and "analysis_result" not in allowed:
                 allowed.insert(allowed.index("analyse") + 1, "analysis_result")
                 return {**data, "tool_allowlist": allowed}

@@ -105,7 +105,9 @@ class LiteLLMClient(ChatClient):
         if request.effort is not None:
             optional["reasoning_effort"] = request.effort
         try:
-            response = litellm.completion(
+            # Not streaming, so this is a ModelResponse; litellm types it as a union with
+            # its streaming and async forms.
+            response: Any = litellm.completion(
                 model=request.model,
                 messages=list(request.messages),
                 tools=list(request.tools),

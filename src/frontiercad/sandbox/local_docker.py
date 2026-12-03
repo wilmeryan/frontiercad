@@ -10,6 +10,7 @@ import tarfile
 import time
 from collections.abc import Mapping, Sequence
 from pathlib import Path
+from typing import cast
 
 import docker
 import docker.errors
@@ -226,7 +227,8 @@ class LocalDockerBackend(SandboxBackend):
             )
         except docker.errors.DockerException as exc:
             raise SandboxError(f"exec failed: {exc}") from exc
-        stdout, stderr = ran.output
+        # demux=True gives a pair of byte strings, either of which may be None.
+        stdout, stderr = cast("tuple[bytes | None, bytes | None]", ran.output)
         exit_code = ran.exit_code if ran.exit_code is not None else -1
         return ExecResult(
             exit_code=exit_code,
