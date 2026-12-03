@@ -15,8 +15,11 @@ import json
 import os
 import sys
 import time
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 from pathlib import Path
+from typing import cast
+
+from pydantic import JsonValue
 
 VERIFIER_MODULES = (
     "frontiercad_hard.real_assembly",
@@ -56,7 +59,9 @@ def run_checks(step: Path, hidden: Path, checks: list[dict[str, object]], tell: 
         name = str(check["name"])
         start = time.time()
         try:
-            result = registry.get(str(check["verifier"])).run(step, hidden, check["params"])
+            result = registry.get(str(check["verifier"])).run(
+                step, hidden, cast("Mapping[str, JsonValue]", check["params"])
+            )
             row: dict[str, object] = {
                 "passed": result.passed,
                 "details": result.details,

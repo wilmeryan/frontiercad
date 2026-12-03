@@ -2,7 +2,7 @@ VERSION := 0.1.0
 SANDBOX_IMAGE := frontiercad-sandbox:$(VERSION)
 GRADER_IMAGE := frontiercad-grader:$(VERSION)
 
-.PHONY: help install check lint typecheck release-check test test-modal images verify-images \
+.PHONY: help install check lint typecheck typecheck-all release-check test test-modal images verify-images \
 	run score hard-list hard-test hard-demo hard-grade hard-run hard-score doctor
 
 # Secrets and settings from .env, if there is one (see .env.example). Never committed.
@@ -30,8 +30,9 @@ CHECKS ?= local
 
 help:
 	@echo "make install        install the locked development environment"
-	@echo "make check          ruff and the release check"
-	@echo "make typecheck      pyright, advisory (not part of check)"
+	@echo "make check          ruff, ty and the release check"
+	@echo "make typecheck      ty on the package, the grading command and the image scripts"
+	@echo "make typecheck-all  ty on the tests and the hard checks too (advisory)"
 	@echo "make test           run the test suite"
 	@echo "make test-modal     also run the tests that create Modal sandboxes"
 	@echo "make images         build the sandbox and grader images"
@@ -55,12 +56,16 @@ lint:
 	uv run ruff format --check .
 
 typecheck:
-	uv run pyright
+	uv run ty check
+
+# Advisory: reports on the test suites and the hard tasks' checks as well, and never fails the build.
+typecheck-all:
+	-uv run ty check -c 'src.include=["src","tests","hard","docker"]' --exclude hard/tasks --exclude hard/demo
 
 release-check:
 	uv run frontiercad release-check $(VERSION)
 
-check: lint release-check
+check: lint typecheck release-check
 
 test:
 	uv run pytest

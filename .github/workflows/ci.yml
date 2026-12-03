@@ -23,6 +23,7 @@ jobs:
       - run: uv sync --frozen
       - run: uv run ruff check .
       - run: uv run ruff format --check .
+      - run: uv run ty check
       - run: uv run frontiercad release-check 0.1.0
 
   test:

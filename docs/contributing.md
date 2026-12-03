@@ -6,7 +6,9 @@
   `abc.ABC`; implementations inherit from it. Do not use `typing.Protocol`.
 - **Tests are the bar.** Code is accepted on what it does: `make test` must pass,
   including the Docker tests. Keep type hints, since they document the interfaces;
-  `make typecheck` runs pyright as an advisory check and does not gate anything.
+  `make typecheck` runs [ty](https://docs.astral.sh/ty/) on the package, `hard/grade.py` and the
+  image scripts, and is part of `make check` and of CI. `make typecheck-all` also reports on the
+  tests and the hard tasks' checks; that one is advisory.
 - **Deterministic.** Anything random takes an explicit seed.
 - **Tested.** Every public class has unit tests.
 - **No secrets on disk.** Read credentials from environment variables. Never write
