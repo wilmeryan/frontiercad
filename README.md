@@ -152,6 +152,8 @@ make hard-score TASK=reducer-range-plain MODEL=claude-sonnet-5-5
 
 Sandboxes run in local Docker when its daemon is up and on Modal otherwise; `BACKEND=`
 overrides.
+Add `CHECKS=modal` to `hard-demo`, `hard-grade` or `hard-score` to run the checks in
+the grader image on Modal, with no geometry work on your machine.
 
 | To do this | You need |
 | --- | --- |

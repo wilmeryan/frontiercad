@@ -208,7 +208,8 @@ check even after one has failed. A handed-in program is untrusted code, so by de
 it is run in the sandbox image on Modal without network (`--sandbox modal`; only the
 program, `catalogue.py` and the order's files leave the machine). `--sandbox docker`
 uses the local sandbox image, and `--sandbox none` runs it on your machine. The checks
-always run locally.
+run locally unless you pass `--checks modal`, which runs them in the grader image on
+Modal, the hidden orders of a program side by side.
 
 The `*.report.json` files beside each demo file are what this command wrote here. For
 programs they cover two of the five hidden orders, `K-2206` and the end-of-range order
