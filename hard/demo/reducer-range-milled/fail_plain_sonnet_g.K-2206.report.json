@@ -1,0 +1,408 @@
+{
+ "task": "reducer-range-milled",
+ "deliverable": "fail_plain_sonnet_g.py",
+ "passed": false,
+ "failed": [
+  "K-2206: milled_from_plate"
+ ],
+ "orders": {
+  "K-2206": {
+   "passed": false,
+   "failed": [
+    "milled_from_plate"
+   ],
+   "program_s": 11,
+   "checks": {
+    "parts_given": {
+     "passed": true,
+     "details": "",
+     "measured": {
+      "custom": 2,
+      "bearings": 4,
+      "seals": 2,
+      "screws": 11,
+      "plugs": 2,
+      "custom_mass_kg": 1.9243
+     },
+     "seconds": 19.4
+    },
+    "fits_space": {
+     "passed": true,
+     "details": "",
+     "measured": {
+      "low": [
+       -57.5,
+       -76.0,
+       -62.585
+      ],
+      "high": [
+       183.5,
+       79.273,
+       67.6
+      ]
+     },
+     "seconds": 5.4
+    },
+    "no_two_parts_overlap": {
+     "passed": true,
+     "details": "0 overlapping pair(s)",
+     "measured": {
+      "solids": 24,
+      "overlapping_pairs": []
+     },
+     "seconds": 14.7
+    },
+    "screws_work": {
+     "passed": true,
+     "details": "0 screw(s) at fault",
+     "measured": {
+      "screws": 11,
+      "least_engagement_mm": 7.75,
+      "faulty": {},
+      "custom_parts_not_screwed_to_the_rest": 0
+     },
+     "seconds": 234.1
+    },
+    "bearings_seated": {
+     "passed": true,
+     "details": "0 bearing(s) at fault",
+     "measured": {
+      "bearings": 4,
+      "faulty": {}
+     },
+     "seconds": 26.1
+    },
+    "shafts_located": {
+     "passed": true,
+     "details": "",
+     "measured": {
+      "axial_play_mm": {
+       "pinion shaft": 0.35,
+       "gear shaft": 0.35
+      }
+     },
+     "seconds": 19.4
+    },
+    "bearings_last": {
+     "passed": true,
+     "details": "",
+     "measured": {
+      "bearings": {
+       "pinion shaft 6005 at -40.0": {
+        "load_n": 905.1,
+        "life_h": 39869
+       },
+       "pinion shaft 6005 at 41.8": {
+        "load_n": 588.6,
+        "life_h": 144956
+       },
+       "gear shaft 6006 at -38.4": {
+        "load_n": 367.1,
+        "life_h": 2592344
+       },
+       "gear shaft 6006 at 44.6": {
+        "load_n": 1251.4,
+        "life_h": 65469
+       }
+      },
+      "walls_mm": [
+       36.0,
+       36.0
+      ]
+     },
+     "seconds": 6.1
+    },
+    "goes_together": {
+     "passed": true,
+     "details": "0 part(s) cannot be taken out; 0 seal(s) cannot be drawn outwards",
+     "measured": {
+      "taken_apart": 23,
+      "stuck": [],
+      "seals_that_cannot_be_drawn": []
+     },
+     "seconds": 70.7
+    },
+    "runs_clear": {
+     "passed": true,
+     "details": "",
+     "measured": {
+      "gap_mm": {
+       "pinion shaft": 1.49,
+       "gear shaft": 1.49
+      }
+     },
+     "seconds": 7.0
+    },
+    "oil_tight": {
+     "passed": true,
+     "details": "",
+     "measured": {
+      "rays": 240000,
+      "escaped": 0,
+      "first_escaping_directions": [],
+      "shafts_without_one_fitted_seal": []
+     },
+     "seconds": 234.4
+    },
+    "joint_screwed": {
+     "passed": true,
+     "details": "",
+     "measured": {
+      "furthest_from_a_screw_mm": 36.9,
+      "at": [
+       -26.1,
+       15.7,
+       -31.4
+      ],
+      "slit_mm2": 0.0
+     },
+     "seconds": 6.7
+    },
+    "plugs_fitted": {
+     "passed": true,
+     "details": "",
+     "measured": {
+      "plugs": 2,
+      "faulty": {},
+      "sump_height_mm": -67.5,
+      "hole_low_lines_mm": [
+       -66.5,
+       27.0
+      ],
+      "drains": 1,
+      "fillers": 1
+     },
+     "seconds": 237.0
+    },
+    "stands_on_base": {
+     "passed": true,
+     "details": "",
+     "measured": {
+      "faulty": {},
+      "foot_thickness_mm": [
+       11.75,
+       11.75,
+       11.75,
+       11.75
+      ]
+     },
+     "seconds": 13.9
+    },
+    "walls_thick_enough": {
+     "passed": true,
+     "details": "",
+     "measured": {
+      "thin_points": 0,
+      "thinnest_mm": 3.593,
+      "at": [
+       154.19,
+       33.8,
+       -38.35
+      ]
+     },
+     "seconds": 20.6
+    },
+    "milled_from_plate": {
+     "passed": false,
+     "details": "custom part 0: 28593 mm3 no cutter reaches; custom part 0: 526 mm of inside corner the cutter cannot make; custom part 1: 189 mm3 no cutter reaches; custom part 1: 141 mm of inside corner the cutter cannot make",
+     "measured": {
+      "parts": [
+       {
+        "unreached_mm3": 28593.0,
+        "lumps": [
+         {
+          "mm3": 8670.0,
+          "at": [
+           46.2,
+           -63.5,
+           1.8
+          ],
+          "size": [
+           27.5,
+           8.0,
+           66.5
+          ]
+         },
+         {
+          "mm3": 3991.0,
+          "at": [
+           150.5,
+           -41.8,
+           9.1
+          ],
+          "size": [
+           8.0,
+           11.5,
+           52.0
+          ]
+         },
+         {
+          "mm3": 3978.0,
+          "at": [
+           -22.5,
+           -45.8,
+           9.1
+          ],
+          "size": [
+           8.0,
+           11.5,
+           52.0
+          ]
+         },
+         {
+          "mm3": 3978.0,
+          "at": [
+           126.7,
+           -63.5,
+           9.1
+          ],
+          "size": [
+           11.5,
+           8.0,
+           52.0
+          ]
+         }
+        ],
+        "sharp_inside_mm": 525.5,
+        "tight_radius_mm": 0.0,
+        "corners": [
+         {
+          "mm": 66.7,
+          "at": [
+           -26.5,
+           -67.5,
+           1.9
+          ],
+          "kind": "corner"
+         },
+         {
+          "mm": 66.7,
+          "at": [
+           154.5,
+           -67.5,
+           1.9
+          ],
+          "kind": "corner"
+         },
+         {
+          "mm": 14.3,
+          "at": [
+           153.7,
+           25.8,
+           -24.2
+          ],
+          "kind": "corner"
+         },
+         {
+          "mm": 14.3,
+          "at": [
+           149.0,
+           35.6,
+           -24.2
+          ],
+          "kind": "corner"
+         },
+         {
+          "mm": 14.3,
+          "at": [
+           142.6,
+           45.0,
+           -24.2
+          ],
+          "kind": "corner"
+         },
+         {
+          "mm": 14.3,
+          "at": [
+           135.1,
+           52.9,
+           -24.2
+          ],
+          "kind": "corner"
+         }
+        ]
+       },
+       {
+        "unreached_mm3": 189.0,
+        "lumps": [
+         {
+          "mm3": 189.0,
+          "at": [
+           76.7,
+           72.2,
+           -45.1
+          ],
+          "size": [
+           2.5,
+           3.5,
+           25.0
+          ]
+         }
+        ],
+        "sharp_inside_mm": 140.7,
+        "tight_radius_mm": 0.0,
+        "corners": [
+         {
+          "mm": 19.2,
+          "at": [
+           8.9,
+           26.0,
+           -49.0
+          ],
+          "kind": "corner"
+         },
+         {
+          "mm": 19.2,
+          "at": [
+           -19.0,
+           -19.9,
+           -49.0
+          ],
+          "kind": "corner"
+         },
+         {
+          "mm": 19.2,
+          "at": [
+           3.2,
+           27.3,
+           -49.0
+          ],
+          "kind": "corner"
+         },
+         {
+          "mm": 19.2,
+          "at": [
+           -21.9,
+           -16.6,
+           -49.0
+          ],
+          "kind": "corner"
+         },
+         {
+          "mm": 7.0,
+          "at": [
+           153.7,
+           25.8,
+           -34.9
+          ],
+          "kind": "corner"
+         },
+         {
+          "mm": 7.0,
+          "at": [
+           75.4,
+           70.6,
+           -34.9
+          ],
+          "kind": "corner"
+         }
+        ]
+       }
+      ]
+     },
+     "seconds": 32.1
+    }
+   }
+  }
+ }
+}

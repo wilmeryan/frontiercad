@@ -1,0 +1,285 @@
+{
+ "task": "reducer-range-doweled",
+ "deliverable": "info_sonnet_b_import_removed.py",
+ "passed": true,
+ "failed": [],
+ "orders": {
+  "K-2206": {
+   "passed": true,
+   "failed": [],
+   "program_s": 15,
+   "checks": {
+    "parts_given": {
+     "passed": true,
+     "details": "",
+     "measured": {
+      "custom": 2,
+      "bearings": 4,
+      "seals": 2,
+      "screws": 11,
+      "plugs": 2,
+      "custom_mass_kg": 2.8527
+     },
+     "seconds": 20.3
+    },
+    "fits_space": {
+     "passed": true,
+     "details": "",
+     "measured": {
+      "low": [
+       -57.0,
+       -76.0,
+       -58.442
+      ],
+      "high": [
+       183.0,
+       72.591,
+       67.149
+      ]
+     },
+     "seconds": 5.4
+    },
+    "no_two_parts_overlap": {
+     "passed": true,
+     "details": "0 overlapping pair(s)",
+     "measured": {
+      "solids": 24,
+      "overlapping_pairs": []
+     },
+     "seconds": 15.9
+    },
+    "screws_work": {
+     "passed": true,
+     "details": "0 screw(s) at fault",
+     "measured": {
+      "screws": 11,
+      "least_engagement_mm": 10.0,
+      "faulty": {},
+      "custom_parts_not_screwed_to_the_rest": 0
+     },
+     "seconds": 140.7
+    },
+    "bearings_seated": {
+     "passed": true,
+     "details": "0 bearing(s) at fault",
+     "measured": {
+      "bearings": 4,
+      "faulty": {}
+     },
+     "seconds": 27.2
+    },
+    "shafts_located": {
+     "passed": true,
+     "details": "",
+     "measured": {
+      "axial_play_mm": {
+       "pinion shaft": 0.35,
+       "gear shaft": 0.35
+      }
+     },
+     "seconds": 16.8
+    },
+    "bearings_last": {
+     "passed": true,
+     "details": "",
+     "measured": {
+      "bearings": {
+       "pinion shaft 6005 at -40.0": {
+        "load_n": 905.1,
+        "life_h": 39869
+       },
+       "pinion shaft 6005 at 41.8": {
+        "load_n": 588.6,
+        "life_h": 144956
+       },
+       "gear shaft 6006 at -38.4": {
+        "load_n": 367.1,
+        "life_h": 2592344
+       },
+       "gear shaft 6006 at 44.6": {
+        "load_n": 1251.4,
+        "life_h": 65469
+       }
+      },
+      "walls_mm": [
+       36.0,
+       36.0
+      ]
+     },
+     "seconds": 5.5
+    },
+    "goes_together": {
+     "passed": true,
+     "details": "0 part(s) cannot be taken out; 0 seal(s) cannot be drawn outwards",
+     "measured": {
+      "taken_apart": 23,
+      "stuck": [],
+      "seals_that_cannot_be_drawn": []
+     },
+     "seconds": 62.6
+    },
+    "runs_clear": {
+     "passed": true,
+     "details": "",
+     "measured": {
+      "gap_mm": {
+       "pinion shaft": 1.45,
+       "gear shaft": 1.49
+      }
+     },
+     "seconds": 6.4
+    },
+    "oil_tight": {
+     "passed": true,
+     "details": "",
+     "measured": {
+      "rays": 240000,
+      "escaped": 0,
+      "first_escaping_directions": [],
+      "shafts_without_one_fitted_seal": []
+     },
+     "seconds": 235.9
+    },
+    "joint_screwed": {
+     "passed": true,
+     "details": "",
+     "measured": {
+      "furthest_from_a_screw_mm": 34.51,
+      "at": [
+       -29.7,
+       6.7,
+       -31.9
+      ],
+      "slit_mm2": 0.0
+     },
+     "seconds": 6.5
+    },
+    "plugs_fitted": {
+     "passed": true,
+     "details": "",
+     "measured": {
+      "plugs": 2,
+      "faulty": {},
+      "sump_height_mm": -67.5,
+      "hole_low_lines_mm": [
+       -66.7,
+       42.5
+      ],
+      "drains": 1,
+      "fillers": 1
+     },
+     "seconds": 239.0
+    },
+    "stands_on_base": {
+     "passed": true,
+     "details": "",
+     "measured": {
+      "faulty": {},
+      "foot_thickness_mm": [
+       11.75,
+       11.75,
+       11.75,
+       11.75
+      ]
+     },
+     "seconds": 13.9
+    },
+    "walls_thick_enough": {
+     "passed": true,
+     "details": "",
+     "measured": {
+      "thin_points": 0,
+      "thinnest_mm": 3.144,
+      "at": [
+       116.81,
+       68.3,
+       -32.34
+      ]
+     },
+     "seconds": 22.6
+    },
+    "milled_from_plate": {
+     "passed": true,
+     "details": "",
+     "measured": {
+      "parts": [
+       {
+        "unreached_mm3": 0.0,
+        "lumps": [],
+        "sharp_inside_mm": 0.0,
+        "tight_radius_mm": 0.0,
+        "corners": []
+       },
+       {
+        "unreached_mm3": 0.0,
+        "lumps": [],
+        "sharp_inside_mm": 0.0,
+        "tight_radius_mm": 0.0,
+        "corners": []
+       }
+      ]
+     },
+     "seconds": 32.0
+    },
+    "cover_doweled": {
+     "passed": true,
+     "details": "",
+     "measured": {
+      "pins": 2,
+      "joint_normal": [
+       -0.0,
+       -0.0,
+       1.0
+      ],
+      "joint_longer_side_mm": 204.962,
+      "joint_area_mm2": 2662.2,
+      "apart_mm": 194.215,
+      "each": [
+       {
+        "axis_point": [
+         159.698,
+         0.501,
+         -38.9
+        ],
+        "axis": [
+         -0.0,
+         -0.0,
+         -1.0
+        ],
+        "in_case_mm": 9.0,
+        "in_cover_mm": 7.0,
+        "ends": [
+         "out",
+         "blind"
+        ]
+       },
+       {
+        "axis_point": [
+         -34.464,
+         -4.043,
+         -38.9
+        ],
+        "axis": [
+         -0.0,
+         -0.0,
+         -1.0
+        ],
+        "in_case_mm": 9.0,
+        "in_cover_mm": 7.0,
+        "ends": [
+         "out",
+         "blind"
+        ]
+       }
+      ],
+      "designations": [
+       "ISO 8734 4x16",
+       "ISO 8734 4x16"
+      ]
+     },
+     "seconds": 99.7
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,9 @@
+{
+  "dataset": {
+    "name": "odri-open-robot-actuator-hardware",
+    "url": "https://github.com/open-dynamic-robot-initiative/open_robot_actuator_hardware",
+    "licence": "BSD-3-Clause",
+    "revision": "66af1522b4fba0ec4a1d7790e66f5e4652208d30"
+  },
+  "note": "Every limit is measured from the published model by assembly_kit.py; only the change asked comes from us."
+}

@@ -1,0 +1,227 @@
+{
+ "task": "reducer-range-milled",
+ "deliverable": "pass_sonnet_d.py",
+ "passed": true,
+ "failed": [],
+ "orders": {
+  "K-7050": {
+   "passed": true,
+   "failed": [],
+   "program_s": 15,
+   "checks": {
+    "parts_given": {
+     "passed": true,
+     "details": "",
+     "measured": {
+      "custom": 2,
+      "bearings": 4,
+      "seals": 2,
+      "screws": 16,
+      "plugs": 2,
+      "custom_mass_kg": 6.8011
+     },
+     "seconds": 30.8
+    },
+    "fits_space": {
+     "passed": true,
+     "details": "",
+     "measured": {
+      "low": [
+       -59.0,
+       -99.0,
+       -51.52
+      ],
+      "high": [
+       239.0,
+       98.7,
+       60.22
+      ]
+     },
+     "seconds": 6.9
+    },
+    "no_two_parts_overlap": {
+     "passed": true,
+     "details": "0 overlapping pair(s)",
+     "measured": {
+      "solids": 29,
+      "overlapping_pairs": []
+     },
+     "seconds": 17.6
+    },
+    "screws_work": {
+     "passed": true,
+     "details": "0 screw(s) at fault",
+     "measured": {
+      "screws": 16,
+      "least_engagement_mm": 8.0,
+      "faulty": {},
+      "custom_parts_not_screwed_to_the_rest": 0
+     },
+     "seconds": 151.0
+    },
+    "bearings_seated": {
+     "passed": true,
+     "details": "0 bearing(s) at fault",
+     "measured": {
+      "bearings": 4,
+      "faulty": {}
+     },
+     "seconds": 27.9
+    },
+    "shafts_located": {
+     "passed": true,
+     "details": "",
+     "measured": {
+      "axial_play_mm": {
+       "pinion shaft": 0.44,
+       "gear shaft": 0.44
+      }
+     },
+     "seconds": 18.3
+    },
+    "bearings_last": {
+     "passed": true,
+     "details": "",
+     "measured": {
+      "bearings": {
+       "pinion shaft 6303 at -34.5": {
+        "load_n": 1226.3,
+        "life_h": 27822
+       },
+       "pinion shaft 6003 at 34.6": {
+        "load_n": 134.5,
+        "life_h": 1863060
+       },
+       "gear shaft 6005 at -29.7": {
+        "load_n": 642.6,
+        "life_h": 348704
+       },
+       "gear shaft 6005 at 38.2": {
+        "load_n": 1576.1,
+        "life_h": 23640
+       }
+      },
+      "walls_mm": [
+       71.75,
+       77.75
+      ]
+     },
+     "seconds": 7.4
+    },
+    "goes_together": {
+     "passed": true,
+     "details": "0 part(s) cannot be taken out; 0 seal(s) cannot be drawn outwards",
+     "measured": {
+      "taken_apart": 28,
+      "stuck": [],
+      "seals_that_cannot_be_drawn": []
+     },
+     "seconds": 55.8
+    },
+    "runs_clear": {
+     "passed": true,
+     "details": "",
+     "measured": {
+      "gap_mm": {
+       "pinion shaft": 1.49,
+       "gear shaft": 1.49
+      }
+     },
+     "seconds": 7.8
+    },
+    "oil_tight": {
+     "passed": true,
+     "details": "",
+     "measured": {
+      "rays": 240000,
+      "escaped": 0,
+      "first_escaping_directions": [],
+      "shafts_without_one_fitted_seal": []
+     },
+     "seconds": 226.0
+    },
+    "joint_screwed": {
+     "passed": true,
+     "details": "",
+     "measured": {
+      "furthest_from_a_screw_mm": 36.88,
+      "at": [
+       217.8,
+       98.7,
+       29.6
+      ],
+      "slit_mm2": 0.0
+     },
+     "seconds": 7.6
+    },
+    "plugs_fitted": {
+     "passed": true,
+     "details": "",
+     "measured": {
+      "plugs": 2,
+      "faulty": {},
+      "sump_height_mm": -93.99,
+      "hole_low_lines_mm": [
+       -92.0,
+       2.0
+      ],
+      "drains": 1,
+      "fillers": 1
+     },
+     "seconds": 222.5
+    },
+    "stands_on_base": {
+     "passed": true,
+     "details": "",
+     "measured": {
+      "faulty": {},
+      "foot_thickness_mm": [
+       11.75,
+       11.75,
+       11.75,
+       11.75
+      ]
+     },
+     "seconds": 16.8
+    },
+    "walls_thick_enough": {
+     "passed": true,
+     "details": "",
+     "measured": {
+      "thin_points": 0,
+      "thinnest_mm": 3.409,
+      "at": [
+       206.77,
+       33.21,
+       23.45
+      ]
+     },
+     "seconds": 28.4
+    },
+    "milled_from_plate": {
+     "passed": true,
+     "details": "",
+     "measured": {
+      "parts": [
+       {
+        "unreached_mm3": 0.0,
+        "lumps": [],
+        "sharp_inside_mm": 0.0,
+        "tight_radius_mm": 0.0,
+        "corners": []
+       },
+       {
+        "unreached_mm3": 0.0,
+        "lumps": [],
+        "sharp_inside_mm": 0.0,
+        "tight_radius_mm": 0.0,
+        "corners": []
+       }
+      ]
+     },
+     "seconds": 46.5
+    }
+   }
+  }
+ }
+}

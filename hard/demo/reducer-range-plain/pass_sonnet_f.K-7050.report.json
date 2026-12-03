@@ -1,0 +1,204 @@
+{
+ "task": "reducer-range-plain",
+ "deliverable": "pass_sonnet_f.py",
+ "passed": true,
+ "failed": [],
+ "orders": {
+  "K-7050": {
+   "passed": true,
+   "failed": [],
+   "program_s": 14,
+   "checks": {
+    "parts_given": {
+     "passed": true,
+     "details": "",
+     "measured": {
+      "custom": 2,
+      "bearings": 4,
+      "seals": 2,
+      "screws": 17,
+      "plugs": 2,
+      "custom_mass_kg": 3.7723
+     },
+     "seconds": 24.1
+    },
+    "fits_space": {
+     "passed": true,
+     "details": "",
+     "measured": {
+      "low": [
+       -58.0,
+       -99.0,
+       -52.675
+      ],
+      "high": [
+       238.0,
+       99.0,
+       60.2
+      ]
+     },
+     "seconds": 6.7
+    },
+    "no_two_parts_overlap": {
+     "passed": true,
+     "details": "0 overlapping pair(s)",
+     "measured": {
+      "solids": 30,
+      "overlapping_pairs": []
+     },
+     "seconds": 18.0
+    },
+    "screws_work": {
+     "passed": true,
+     "details": "0 screw(s) at fault",
+     "measured": {
+      "screws": 17,
+      "least_engagement_mm": 8.0,
+      "faulty": {},
+      "custom_parts_not_screwed_to_the_rest": 0
+     },
+     "seconds": 109.0
+    },
+    "bearings_seated": {
+     "passed": true,
+     "details": "0 bearing(s) at fault",
+     "measured": {
+      "bearings": 4,
+      "faulty": {}
+     },
+     "seconds": 28.3
+    },
+    "shafts_located": {
+     "passed": true,
+     "details": "",
+     "measured": {
+      "axial_play_mm": {
+       "pinion shaft": 0.35,
+       "gear shaft": 0.35
+      }
+     },
+     "seconds": 17.4
+    },
+    "bearings_last": {
+     "passed": true,
+     "details": "",
+     "measured": {
+      "bearings": {
+       "pinion shaft 6303 at -34.5": {
+        "load_n": 1226.3,
+        "life_h": 27822
+       },
+       "pinion shaft 6003 at 34.6": {
+        "load_n": 134.5,
+        "life_h": 1863060
+       },
+       "gear shaft 6005 at -29.7": {
+        "load_n": 642.6,
+        "life_h": 348704
+       },
+       "gear shaft 6005 at 38.2": {
+        "load_n": 1576.1,
+        "life_h": 23640
+       }
+      },
+      "walls_mm": [
+       71.75,
+       77.75
+      ]
+     },
+     "seconds": 6.4
+    },
+    "goes_together": {
+     "passed": true,
+     "details": "0 part(s) cannot be taken out; 0 seal(s) cannot be drawn outwards",
+     "measured": {
+      "taken_apart": 29,
+      "stuck": [],
+      "seals_that_cannot_be_drawn": []
+     },
+     "seconds": 59.6
+    },
+    "runs_clear": {
+     "passed": true,
+     "details": "",
+     "measured": {
+      "gap_mm": {
+       "pinion shaft": 1.3,
+       "gear shaft": 1.4
+      }
+     },
+     "seconds": 7.8
+    },
+    "oil_tight": {
+     "passed": true,
+     "details": "",
+     "measured": {
+      "rays": 240000,
+      "escaped": 0,
+      "first_escaping_directions": [],
+      "shafts_without_one_fitted_seal": []
+     },
+     "seconds": 244.5
+    },
+    "joint_screwed": {
+     "passed": true,
+     "details": "",
+     "measured": {
+      "furthest_from_a_screw_mm": 36.25,
+      "at": [
+       118.8,
+       -93.9,
+       -22.7
+      ],
+      "slit_mm2": 0.0
+     },
+     "seconds": 7.6
+    },
+    "plugs_fitted": {
+     "passed": true,
+     "details": "",
+     "measured": {
+      "plugs": 2,
+      "faulty": {},
+      "sump_height_mm": -93.9,
+      "hole_low_lines_mm": [
+       -92.9,
+       11.0
+      ],
+      "drains": 1,
+      "fillers": 1
+     },
+     "seconds": 226.5
+    },
+    "stands_on_base": {
+     "passed": true,
+     "details": "",
+     "measured": {
+      "faulty": {},
+      "foot_thickness_mm": [
+       11.75,
+       11.75,
+       11.75,
+       11.75
+      ]
+     },
+     "seconds": 17.0
+    },
+    "walls_thick_enough": {
+     "passed": true,
+     "details": "",
+     "measured": {
+      "thin_points": 0,
+      "thinnest_mm": 3.99,
+      "at": [
+       97.75,
+       -17.62,
+       43.52
+      ]
+     },
+     "seconds": 26.8
+    }
+   }
+  }
+ }
+}

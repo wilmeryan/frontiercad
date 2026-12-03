@@ -1,0 +1,18 @@
+{
+ "task": "reducer-range-doweled",
+ "deliverable": "fail_sonnet_b.py",
+ "passed": false,
+ "failed": [
+  "K-2206: no model"
+ ],
+ "orders": {
+  "K-2206": {
+   "passed": false,
+   "failed": [
+    "no model"
+   ],
+   "program_s": 15,
+   "said": "frame A attempt failed: ModuleNotFoundError(\"No module named 'p3_2d'\")\nframe B attempt failed: ModuleNotFoundError(\"No module named 'p3_2d'\")\nframe A attempt failed: ModuleNotFoundError(\"No module named 'p3_2d'\")\nframe B attempt failed: ModuleNotFoundError(\"No module named 'p3_2d'\")\nframe A attempt failed: ModuleNotFoundError(\"No module named 'p3_2d'\")\nframe B attempt failed: ModuleNotFoundError(\"No module named 'p3_2d'\")\nframe A attempt failed: ModuleNotFoundError(\"No module named 'p3_2d'\")\nframe B attempt failed: ModuleNotFoundError(\"No module named 'p3_2d'\")\nframe A attempt failed: ModuleNotFoundError(\"No module named 'p3_2d'\")\nframe B attempt failed: ModuleNotFoundError(\"No module named 'p3_2d'\")\nTraceback (most recent call last):\n  File \"/job/program.py\", line 794, in <module>\n    sys.exit(main(sys.argv))\n             ^^^^^^^^^^^^^^\n  File \"/job/program.py\", line 787, in main\n    D, PL, case, cover, parts = build_model(od)\n                                ^^^^^^^^^^^^^^^\n  File \"/job/program.py\", line 781, in build_model\n    raise last\n  File \"/job/program.py\", line 766, in build_model\n    D, PL, case, cover, parts = build_frame(od_f, att)\n                                ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/job/program.py\", line 745, in build_frame\n    cover = single_solid(build_cover(D, PL))\n                         ^^^^^^^^^^^^^^^^^^\n  File \"/job/program.py\", line 555, in build_cover\n    base = hull_wp((0,0), D.rho_p + D.W, D.cg, D.rg_ch + D.W, 0, 1)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/job/program.py\", line 423, in hull_wp\n    from p3_2d import hull_params\nModuleNotFoundError: No module named 'p3_2d'"
+  }
+ }
+}

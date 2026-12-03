@@ -1,0 +1,171 @@
+{
+ "order": "K-1015",
+ "gear_set": {
+  "module_mm": 1.5,
+  "pressure_angle_deg": 20.0,
+  "pinion_teeth": 17,
+  "gear_teeth": 48,
+  "centre_distance_mm": 48.75,
+  "face_width_mm": 15.0
+ },
+ "duty": {
+  "input_torque_nm": 9.2,
+  "input_speed_rpm": 950.0,
+  "required_bearing_life_h": 12000.0,
+  "wall_between_bearing_seats_mm": 6.0
+ },
+ "pinion_shaft": {
+  "axis_x_mm": 0.0,
+  "speed_rpm": 950.0,
+  "journal_diameter_mm": 15,
+  "journal_length_mm": 21.0,
+  "shoulders_z_mm": [
+   -30.3,
+   31.4
+  ],
+  "shoulder_diameter_mm": 20.6,
+  "extension_diameter_mm": 10.0,
+  "end_z_mm": -86.0,
+  "belt_pull": {
+   "force_n": [
+    -362.0,
+    399.0,
+    0.0
+   ],
+   "at_z_mm": -71.0
+  }
+ },
+ "gear_shaft": {
+  "axis_x_mm": 48.75,
+  "speed_rpm": 336.4583333333333,
+  "journal_diameter_mm": 20,
+  "journal_length_mm": 19.0,
+  "shoulders_z_mm": [
+   -25.2,
+   32.9
+  ],
+  "shoulder_diameter_mm": 27.0,
+  "extension_diameter_mm": 15.0,
+  "end_z_mm": 82.6,
+  "chain_pull": {
+   "force_n": [
+    110.0,
+    813.0,
+    0.0
+   ],
+   "at_z_mm": 67.6
+  }
+ },
+ "installation": {
+  "base_top_y_mm": -53.0,
+  "foot_screw": "M8",
+  "tapped_holes_xz_mm": [
+   [
+    -46.0,
+    -11.0
+   ],
+   [
+    -46.0,
+    11.0
+   ],
+   [
+    113.0,
+    -11.0
+   ],
+   [
+    113.0,
+    11.0
+   ]
+  ],
+  "guard_plate_mm": {
+   "x": [
+    90.0,
+    133.0
+   ],
+   "y": [
+    -53,
+    -27.0
+   ],
+   "z": [
+    91.0,
+    99.0
+   ]
+  },
+  "space_mm": {
+   "low": [
+    -60.0,
+    -53.0,
+    -69.0
+   ],
+   "high": [
+    127.0,
+    48.0,
+    74.0
+   ]
+  },
+  "max_mass_kg": 15.0,
+  "density_kg_m3": 2700.0
+ },
+ "oil_space_points_mm": [
+  [
+   48.75,
+   38.0,
+   0.0
+  ],
+  [
+   48.75,
+   -38.0,
+   0.0
+  ],
+  [
+   86.75,
+   0.0,
+   0.0
+  ],
+  [
+   -14.75,
+   0.0,
+   0.0
+  ],
+  [
+   48.75,
+   35.5,
+   8.0
+  ],
+  [
+   18.006,
+   -17.75,
+   8.0
+  ],
+  [
+   79.494,
+   -17.75,
+   8.0
+  ],
+  [
+   -12.25,
+   0.0,
+   8.0
+  ],
+  [
+   79.494,
+   17.75,
+   -8.0
+  ],
+  [
+   18.006,
+   17.75,
+   -8.0
+  ],
+  [
+   48.75,
+   -35.5,
+   -8.0
+  ],
+  [
+   -12.25,
+   0.0,
+   -8.0
+  ]
+ ]
+}

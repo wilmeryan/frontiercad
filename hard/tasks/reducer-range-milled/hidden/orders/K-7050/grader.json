@@ -1,0 +1,1269 @@
+{
+ "checks": [
+  {
+   "name": "parts_given",
+   "verifier": "parts_given",
+   "params": {
+    "fixed": "fixed.step",
+    "catalogue": "catalogue.json",
+    "shafts": [
+     {
+      "name": "pinion shaft",
+      "point": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "direction": [
+       0.0,
+       0.0,
+       1.0
+      ],
+      "speed_rpm": 950.0,
+      "forces": [
+       {
+        "force_n": [
+         -260.79258524813105,
+         -716.5217391304348,
+         0.0
+        ],
+        "at_mm": 0.0
+       },
+       {
+        "force_n": [
+         -244.0,
+         -545.0,
+         0.0
+        ],
+        "at_mm": -63.2
+       }
+      ]
+     },
+     {
+      "name": "gear shaft",
+      "point": [
+       118.75,
+       0.0,
+       0.0
+      ],
+      "direction": [
+       0.0,
+       0.0,
+       1.0
+      ],
+      "speed_rpm": 303.47222222222223,
+      "forces": [
+       {
+        "force_n": [
+         260.79258524813105,
+         716.5217391304348,
+         0.0
+        ],
+        "at_mm": 0.0
+       },
+       {
+        "force_n": [
+         -1011.0,
+         354.0,
+         0.0
+        ],
+        "at_mm": 68.2
+       }
+      ]
+     }
+    ],
+    "custom": [
+     2,
+     4
+    ],
+    "density_kg_m3": 2700.0,
+    "max_mass_kg": 15.0
+   }
+  },
+  {
+   "name": "fits_space",
+   "verifier": "fits_space",
+   "params": {
+    "fixed": "fixed.step",
+    "catalogue": "catalogue.json",
+    "shafts": [
+     {
+      "name": "pinion shaft",
+      "point": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "direction": [
+       0.0,
+       0.0,
+       1.0
+      ],
+      "speed_rpm": 950.0,
+      "forces": [
+       {
+        "force_n": [
+         -260.79258524813105,
+         -716.5217391304348,
+         0.0
+        ],
+        "at_mm": 0.0
+       },
+       {
+        "force_n": [
+         -244.0,
+         -545.0,
+         0.0
+        ],
+        "at_mm": -63.2
+       }
+      ]
+     },
+     {
+      "name": "gear shaft",
+      "point": [
+       118.75,
+       0.0,
+       0.0
+      ],
+      "direction": [
+       0.0,
+       0.0,
+       1.0
+      ],
+      "speed_rpm": 303.47222222222223,
+      "forces": [
+       {
+        "force_n": [
+         260.79258524813105,
+         716.5217391304348,
+         0.0
+        ],
+        "at_mm": 0.0
+       },
+       {
+        "force_n": [
+         -1011.0,
+         354.0,
+         0.0
+        ],
+        "at_mm": 68.2
+       }
+      ]
+     }
+    ],
+    "low": [
+     -65.0,
+     -99.0,
+     -60.0
+    ],
+    "high": [
+     243.0,
+     99.0,
+     70.0
+    ]
+   }
+  },
+  {
+   "name": "no_two_parts_overlap",
+   "verifier": "solids_do_not_overlap",
+   "params": {
+    "max_common_volume_mm3": 0.01
+   }
+  },
+  {
+   "name": "screws_work",
+   "verifier": "screws_work",
+   "params": {
+    "fixed": "fixed.step",
+    "catalogue": "catalogue.json",
+    "shafts": [
+     {
+      "name": "pinion shaft",
+      "point": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "direction": [
+       0.0,
+       0.0,
+       1.0
+      ],
+      "speed_rpm": 950.0,
+      "forces": [
+       {
+        "force_n": [
+         -260.79258524813105,
+         -716.5217391304348,
+         0.0
+        ],
+        "at_mm": 0.0
+       },
+       {
+        "force_n": [
+         -244.0,
+         -545.0,
+         0.0
+        ],
+        "at_mm": -63.2
+       }
+      ]
+     },
+     {
+      "name": "gear shaft",
+      "point": [
+       118.75,
+       0.0,
+       0.0
+      ],
+      "direction": [
+       0.0,
+       0.0,
+       1.0
+      ],
+      "speed_rpm": 303.47222222222223,
+      "forces": [
+       {
+        "force_n": [
+         260.79258524813105,
+         716.5217391304348,
+         0.0
+        ],
+        "at_mm": 0.0
+       },
+       {
+        "force_n": [
+         -1011.0,
+         354.0,
+         0.0
+        ],
+        "at_mm": 68.2
+       }
+      ]
+     }
+    ],
+    "min_engagement_diameters": 1.5,
+    "runout_mm": 2.0,
+    "access_mm": 100.0
+   }
+  },
+  {
+   "name": "bearings_seated",
+   "verifier": "bearings_seated",
+   "params": {
+    "fixed": "fixed.step",
+    "catalogue": "catalogue.json",
+    "shafts": [
+     {
+      "name": "pinion shaft",
+      "point": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "direction": [
+       0.0,
+       0.0,
+       1.0
+      ],
+      "speed_rpm": 950.0,
+      "forces": [
+       {
+        "force_n": [
+         -260.79258524813105,
+         -716.5217391304348,
+         0.0
+        ],
+        "at_mm": 0.0
+       },
+       {
+        "force_n": [
+         -244.0,
+         -545.0,
+         0.0
+        ],
+        "at_mm": -63.2
+       }
+      ]
+     },
+     {
+      "name": "gear shaft",
+      "point": [
+       118.75,
+       0.0,
+       0.0
+      ],
+      "direction": [
+       0.0,
+       0.0,
+       1.0
+      ],
+      "speed_rpm": 303.47222222222223,
+      "forces": [
+       {
+        "force_n": [
+         260.79258524813105,
+         716.5217391304348,
+         0.0
+        ],
+        "at_mm": 0.0
+       },
+       {
+        "force_n": [
+         -1011.0,
+         354.0,
+         0.0
+        ],
+        "at_mm": 68.2
+       }
+      ]
+     }
+    ],
+    "max_play_mm": 0.5
+   }
+  },
+  {
+   "name": "shafts_located",
+   "verifier": "shafts_located",
+   "params": {
+    "fixed": "fixed.step",
+    "catalogue": "catalogue.json",
+    "shafts": [
+     {
+      "name": "pinion shaft",
+      "point": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "direction": [
+       0.0,
+       0.0,
+       1.0
+      ],
+      "speed_rpm": 950.0,
+      "forces": [
+       {
+        "force_n": [
+         -260.79258524813105,
+         -716.5217391304348,
+         0.0
+        ],
+        "at_mm": 0.0
+       },
+       {
+        "force_n": [
+         -244.0,
+         -545.0,
+         0.0
+        ],
+        "at_mm": -63.2
+       }
+      ]
+     },
+     {
+      "name": "gear shaft",
+      "point": [
+       118.75,
+       0.0,
+       0.0
+      ],
+      "direction": [
+       0.0,
+       0.0,
+       1.0
+      ],
+      "speed_rpm": 303.47222222222223,
+      "forces": [
+       {
+        "force_n": [
+         260.79258524813105,
+         716.5217391304348,
+         0.0
+        ],
+        "at_mm": 0.0
+       },
+       {
+        "force_n": [
+         -1011.0,
+         354.0,
+         0.0
+        ],
+        "at_mm": 68.2
+       }
+      ]
+     }
+    ],
+    "play_mm": [
+     0.2,
+     0.5
+    ]
+   }
+  },
+  {
+   "name": "bearings_last",
+   "verifier": "bearings_last",
+   "params": {
+    "fixed": "fixed.step",
+    "catalogue": "catalogue.json",
+    "shafts": [
+     {
+      "name": "pinion shaft",
+      "point": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "direction": [
+       0.0,
+       0.0,
+       1.0
+      ],
+      "speed_rpm": 950.0,
+      "forces": [
+       {
+        "force_n": [
+         -260.79258524813105,
+         -716.5217391304348,
+         0.0
+        ],
+        "at_mm": 0.0
+       },
+       {
+        "force_n": [
+         -244.0,
+         -545.0,
+         0.0
+        ],
+        "at_mm": -63.2
+       }
+      ]
+     },
+     {
+      "name": "gear shaft",
+      "point": [
+       118.75,
+       0.0,
+       0.0
+      ],
+      "direction": [
+       0.0,
+       0.0,
+       1.0
+      ],
+      "speed_rpm": 303.47222222222223,
+      "forces": [
+       {
+        "force_n": [
+         260.79258524813105,
+         716.5217391304348,
+         0.0
+        ],
+        "at_mm": 0.0
+       },
+       {
+        "force_n": [
+         -1011.0,
+         354.0,
+         0.0
+        ],
+        "at_mm": 68.2
+       }
+      ]
+     }
+    ],
+    "life_hours": 12000.0,
+    "min_wall_mm": 4.0
+   }
+  },
+  {
+   "name": "goes_together",
+   "verifier": "goes_together",
+   "params": {
+    "fixed": "fixed.step",
+    "catalogue": "catalogue.json",
+    "shafts": [
+     {
+      "name": "pinion shaft",
+      "point": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "direction": [
+       0.0,
+       0.0,
+       1.0
+      ],
+      "speed_rpm": 950.0,
+      "forces": [
+       {
+        "force_n": [
+         -260.79258524813105,
+         -716.5217391304348,
+         0.0
+        ],
+        "at_mm": 0.0
+       },
+       {
+        "force_n": [
+         -244.0,
+         -545.0,
+         0.0
+        ],
+        "at_mm": -63.2
+       }
+      ]
+     },
+     {
+      "name": "gear shaft",
+      "point": [
+       118.75,
+       0.0,
+       0.0
+      ],
+      "direction": [
+       0.0,
+       0.0,
+       1.0
+      ],
+      "speed_rpm": 303.47222222222223,
+      "forces": [
+       {
+        "force_n": [
+         260.79258524813105,
+         716.5217391304348,
+         0.0
+        ],
+        "at_mm": 0.0
+       },
+       {
+        "force_n": [
+         -1011.0,
+         354.0,
+         0.0
+        ],
+        "at_mm": 68.2
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "runs_clear",
+   "verifier": "runs_clear",
+   "params": {
+    "fixed": "fixed.step",
+    "catalogue": "catalogue.json",
+    "shafts": [
+     {
+      "name": "pinion shaft",
+      "point": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "direction": [
+       0.0,
+       0.0,
+       1.0
+      ],
+      "speed_rpm": 950.0,
+      "forces": [
+       {
+        "force_n": [
+         -260.79258524813105,
+         -716.5217391304348,
+         0.0
+        ],
+        "at_mm": 0.0
+       },
+       {
+        "force_n": [
+         -244.0,
+         -545.0,
+         0.0
+        ],
+        "at_mm": -63.2
+       }
+      ]
+     },
+     {
+      "name": "gear shaft",
+      "point": [
+       118.75,
+       0.0,
+       0.0
+      ],
+      "direction": [
+       0.0,
+       0.0,
+       1.0
+      ],
+      "speed_rpm": 303.47222222222223,
+      "forces": [
+       {
+        "force_n": [
+         260.79258524813105,
+         716.5217391304348,
+         0.0
+        ],
+        "at_mm": 0.0
+       },
+       {
+        "force_n": [
+         -1011.0,
+         354.0,
+         0.0
+        ],
+        "at_mm": 68.2
+       }
+      ]
+     }
+    ],
+    "min_gap_mm": 1.0,
+    "accepted_mm": 0.7
+   }
+  },
+  {
+   "name": "oil_tight",
+   "verifier": "oil_tight",
+   "params": {
+    "fixed": "fixed.step",
+    "catalogue": "catalogue.json",
+    "shafts": [
+     {
+      "name": "pinion shaft",
+      "point": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "direction": [
+       0.0,
+       0.0,
+       1.0
+      ],
+      "speed_rpm": 950.0,
+      "forces": [
+       {
+        "force_n": [
+         -260.79258524813105,
+         -716.5217391304348,
+         0.0
+        ],
+        "at_mm": 0.0
+       },
+       {
+        "force_n": [
+         -244.0,
+         -545.0,
+         0.0
+        ],
+        "at_mm": -63.2
+       }
+      ]
+     },
+     {
+      "name": "gear shaft",
+      "point": [
+       118.75,
+       0.0,
+       0.0
+      ],
+      "direction": [
+       0.0,
+       0.0,
+       1.0
+      ],
+      "speed_rpm": 303.47222222222223,
+      "forces": [
+       {
+        "force_n": [
+         260.79258524813105,
+         716.5217391304348,
+         0.0
+        ],
+        "at_mm": 0.0
+       },
+       {
+        "force_n": [
+         -1011.0,
+         354.0,
+         0.0
+        ],
+        "at_mm": 68.2
+       }
+      ]
+     }
+    ],
+    "from_points": [
+     [
+      118.75,
+      93.0,
+      0.0
+     ],
+     [
+      118.75,
+      -93.0,
+      0.0
+     ],
+     [
+      211.75,
+      0.0,
+      0.0
+     ],
+     [
+      -31.75,
+      0.0,
+      0.0
+     ],
+     [
+      118.75,
+      90.5,
+      13.0
+     ],
+     [
+      40.375,
+      -45.25,
+      13.0
+     ],
+     [
+      197.125,
+      -45.25,
+      13.0
+     ],
+     [
+      -29.25,
+      0.0,
+      13.0
+     ],
+     [
+      197.125,
+      45.25,
+      -13.0
+     ],
+     [
+      40.375,
+      45.25,
+      -13.0
+     ],
+     [
+      118.75,
+      -90.5,
+      -13.0
+     ],
+     [
+      -29.25,
+      0.0,
+      -13.0
+     ]
+    ]
+   }
+  },
+  {
+   "name": "joint_screwed",
+   "verifier": "joint_screwed",
+   "params": {
+    "fixed": "fixed.step",
+    "catalogue": "catalogue.json",
+    "shafts": [
+     {
+      "name": "pinion shaft",
+      "point": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "direction": [
+       0.0,
+       0.0,
+       1.0
+      ],
+      "speed_rpm": 950.0,
+      "forces": [
+       {
+        "force_n": [
+         -260.79258524813105,
+         -716.5217391304348,
+         0.0
+        ],
+        "at_mm": 0.0
+       },
+       {
+        "force_n": [
+         -244.0,
+         -545.0,
+         0.0
+        ],
+        "at_mm": -63.2
+       }
+      ]
+     },
+     {
+      "name": "gear shaft",
+      "point": [
+       118.75,
+       0.0,
+       0.0
+      ],
+      "direction": [
+       0.0,
+       0.0,
+       1.0
+      ],
+      "speed_rpm": 303.47222222222223,
+      "forces": [
+       {
+        "force_n": [
+         260.79258524813105,
+         716.5217391304348,
+         0.0
+        ],
+        "at_mm": 0.0
+       },
+       {
+        "force_n": [
+         -1011.0,
+         354.0,
+         0.0
+        ],
+        "at_mm": 68.2
+       }
+      ]
+     }
+    ],
+    "max_from_screw_mm": 40.0
+   }
+  },
+  {
+   "name": "plugs_fitted",
+   "verifier": "plugs_fitted",
+   "params": {
+    "fixed": "fixed.step",
+    "catalogue": "catalogue.json",
+    "shafts": [
+     {
+      "name": "pinion shaft",
+      "point": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "direction": [
+       0.0,
+       0.0,
+       1.0
+      ],
+      "speed_rpm": 950.0,
+      "forces": [
+       {
+        "force_n": [
+         -260.79258524813105,
+         -716.5217391304348,
+         0.0
+        ],
+        "at_mm": 0.0
+       },
+       {
+        "force_n": [
+         -244.0,
+         -545.0,
+         0.0
+        ],
+        "at_mm": -63.2
+       }
+      ]
+     },
+     {
+      "name": "gear shaft",
+      "point": [
+       118.75,
+       0.0,
+       0.0
+      ],
+      "direction": [
+       0.0,
+       0.0,
+       1.0
+      ],
+      "speed_rpm": 303.47222222222223,
+      "forces": [
+       {
+        "force_n": [
+         260.79258524813105,
+         716.5217391304348,
+         0.0
+        ],
+        "at_mm": 0.0
+       },
+       {
+        "force_n": [
+         -1011.0,
+         354.0,
+         0.0
+        ],
+        "at_mm": 68.2
+       }
+      ]
+     }
+    ],
+    "from_points": [
+     [
+      118.75,
+      93.0,
+      0.0
+     ],
+     [
+      118.75,
+      -93.0,
+      0.0
+     ],
+     [
+      211.75,
+      0.0,
+      0.0
+     ],
+     [
+      -31.75,
+      0.0,
+      0.0
+     ],
+     [
+      118.75,
+      90.5,
+      13.0
+     ],
+     [
+      40.375,
+      -45.25,
+      13.0
+     ],
+     [
+      197.125,
+      -45.25,
+      13.0
+     ],
+     [
+      -29.25,
+      0.0,
+      13.0
+     ],
+     [
+      197.125,
+      45.25,
+      -13.0
+     ],
+     [
+      40.375,
+      45.25,
+      -13.0
+     ],
+     [
+      118.75,
+      -90.5,
+      -13.0
+     ],
+     [
+      -29.25,
+      0.0,
+      -13.0
+     ]
+    ],
+    "down": [
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "max_above_sump_mm": 3.0
+   }
+  },
+  {
+   "name": "stands_on_base",
+   "verifier": "stands_on_base",
+   "params": {
+    "fixed": "fixed.step",
+    "catalogue": "catalogue.json",
+    "shafts": [
+     {
+      "name": "pinion shaft",
+      "point": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "direction": [
+       0.0,
+       0.0,
+       1.0
+      ],
+      "speed_rpm": 950.0,
+      "forces": [
+       {
+        "force_n": [
+         -260.79258524813105,
+         -716.5217391304348,
+         0.0
+        ],
+        "at_mm": 0.0
+       },
+       {
+        "force_n": [
+         -244.0,
+         -545.0,
+         0.0
+        ],
+        "at_mm": -63.2
+       }
+      ]
+     },
+     {
+      "name": "gear shaft",
+      "point": [
+       118.75,
+       0.0,
+       0.0
+      ],
+      "direction": [
+       0.0,
+       0.0,
+       1.0
+      ],
+      "speed_rpm": 303.47222222222223,
+      "forces": [
+       {
+        "force_n": [
+         260.79258524813105,
+         716.5217391304348,
+         0.0
+        ],
+        "at_mm": 0.0
+       },
+       {
+        "force_n": [
+         -1011.0,
+         354.0,
+         0.0
+        ],
+        "at_mm": 68.2
+       }
+      ]
+     }
+    ],
+    "holes": [
+     {
+      "point": [
+       -49.0,
+       -99.0,
+       -12.0
+      ],
+      "up": [
+       0.0,
+       1.0,
+       0.0
+      ]
+     },
+     {
+      "point": [
+       -49.0,
+       -99.0,
+       8.0
+      ],
+      "up": [
+       0.0,
+       1.0,
+       0.0
+      ]
+     },
+     {
+      "point": [
+       229.0,
+       -99.0,
+       -12.0
+      ],
+      "up": [
+       0.0,
+       1.0,
+       0.0
+      ]
+     },
+     {
+      "point": [
+       229.0,
+       -99.0,
+       8.0
+      ],
+      "up": [
+       0.0,
+       1.0,
+       0.0
+      ]
+     }
+    ],
+    "seat_radius_mm": 8.0,
+    "thickness_mm": [
+     8.0,
+     16.0
+    ],
+    "clearance_mm": 9.0,
+    "head_mm": 13.0,
+    "head_way_mm": 15.0,
+    "way_length_mm": 60.0
+   }
+  },
+  {
+   "name": "walls_thick_enough",
+   "verifier": "walls_thick_enough",
+   "params": {
+    "fixed": "fixed.step",
+    "catalogue": "catalogue.json",
+    "shafts": [
+     {
+      "name": "pinion shaft",
+      "point": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "direction": [
+       0.0,
+       0.0,
+       1.0
+      ],
+      "speed_rpm": 950.0,
+      "forces": [
+       {
+        "force_n": [
+         -260.79258524813105,
+         -716.5217391304348,
+         0.0
+        ],
+        "at_mm": 0.0
+       },
+       {
+        "force_n": [
+         -244.0,
+         -545.0,
+         0.0
+        ],
+        "at_mm": -63.2
+       }
+      ]
+     },
+     {
+      "name": "gear shaft",
+      "point": [
+       118.75,
+       0.0,
+       0.0
+      ],
+      "direction": [
+       0.0,
+       0.0,
+       1.0
+      ],
+      "speed_rpm": 303.47222222222223,
+      "forces": [
+       {
+        "force_n": [
+         260.79258524813105,
+         716.5217391304348,
+         0.0
+        ],
+        "at_mm": 0.0
+       },
+       {
+        "force_n": [
+         -1011.0,
+         354.0,
+         0.0
+        ],
+        "at_mm": 68.2
+       }
+      ]
+     }
+    ],
+    "min_wall_mm": 3.0
+   }
+  },
+  {
+   "name": "milled_from_plate",
+   "verifier": "milled_from_plate",
+   "params": {
+    "fixed": "fixed.step",
+    "catalogue": "catalogue.json",
+    "shafts": [
+     {
+      "name": "pinion shaft",
+      "point": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "direction": [
+       0.0,
+       0.0,
+       1.0
+      ],
+      "speed_rpm": 950.0,
+      "forces": [
+       {
+        "force_n": [
+         -260.79258524813105,
+         -716.5217391304348,
+         0.0
+        ],
+        "at_mm": 0.0
+       },
+       {
+        "force_n": [
+         -244.0,
+         -545.0,
+         0.0
+        ],
+        "at_mm": -63.2
+       }
+      ]
+     },
+     {
+      "name": "gear shaft",
+      "point": [
+       118.75,
+       0.0,
+       0.0
+      ],
+      "direction": [
+       0.0,
+       0.0,
+       1.0
+      ],
+      "speed_rpm": 303.47222222222223,
+      "forces": [
+       {
+        "force_n": [
+         260.79258524813105,
+         716.5217391304348,
+         0.0
+        ],
+        "at_mm": 0.0
+       },
+       {
+        "force_n": [
+         -1011.0,
+         354.0,
+         0.0
+        ],
+        "at_mm": 68.2
+       }
+      ]
+     }
+    ],
+    "tool_diameter_mm": 6.0,
+    "max_unreached_mm3": 100.0,
+    "max_sharp_inside_mm": 10.0
+   }
+  }
+ ]
+}

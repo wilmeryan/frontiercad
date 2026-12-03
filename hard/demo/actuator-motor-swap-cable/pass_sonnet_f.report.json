@@ -1,0 +1,405 @@
+{
+ "task": "actuator-motor-swap-cable",
+ "deliverable": "pass_sonnet_f.step",
+ "passed": true,
+ "failed": [],
+ "checks": {
+  "parts_unchanged": {
+   "passed": true,
+   "details": "",
+   "measured": {
+    "fixed_solids": 52,
+    "delivered_solids": 53,
+    "fixed_not_found": [],
+    "other_solids": 1,
+    "moved": {
+     "0": {
+      "turn_deg": 0.0,
+      "slide_mm": [
+       -1.899,
+       -2.78
+      ]
+     },
+     "3": {
+      "turn_deg": 0.0,
+      "slide_mm": [
+       -1.899,
+       -2.78
+      ]
+     },
+     "4": {
+      "turn_deg": 0.0,
+      "slide_mm": [
+       -1.899,
+       -2.78
+      ]
+     },
+     "5": {
+      "turn_deg": 0.0,
+      "slide_mm": [
+       -1.899,
+       -2.78
+      ]
+     },
+     "6": {
+      "turn_deg": 0.0,
+      "slide_mm": [
+       -1.899,
+       -2.78
+      ]
+     },
+     "7": {
+      "turn_deg": 0.0,
+      "slide_mm": [
+       -1.899,
+       -2.78
+      ]
+     },
+     "8": {
+      "turn_deg": 0.0,
+      "slide_mm": [
+       -1.899,
+       -2.78
+      ]
+     },
+     "9": {
+      "turn_deg": 0.0,
+      "slide_mm": [
+       -1.899,
+       -2.78
+      ]
+     },
+     "10": {
+      "turn_deg": 0.0,
+      "slide_mm": [
+       -1.899,
+       -2.78
+      ]
+     },
+     "11": {
+      "turn_deg": 0.0,
+      "slide_mm": [
+       -1.899,
+       -2.78
+      ]
+     },
+     "20": {
+      "turn_deg": -4.1,
+      "slide_mm": [
+       -4.197,
+       -2.72
+      ]
+     },
+     "21": {
+      "turn_deg": 1.525,
+      "slide_mm": [
+       -4.197,
+       -2.72
+      ]
+     },
+     "22": {
+      "turn_deg": 1.525,
+      "slide_mm": [
+       -4.197,
+       -2.72
+      ]
+     },
+     "23": {
+      "turn_deg": -4.102,
+      "slide_mm": [
+       -4.197,
+       -2.72
+      ]
+     },
+     "31": {
+      "turn_deg": -3.0,
+      "slide_mm": [
+       -3.404,
+       -2.741
+      ]
+     },
+     "32": {
+      "turn_deg": -4.098,
+      "slide_mm": [
+       -1.677,
+       -1.087
+      ]
+     },
+     "1": {
+      "turn_deg": 0.0,
+      "slide_mm": [
+       -1.899,
+       -2.78
+      ]
+     },
+     "2": {
+      "turn_deg": 0.0,
+      "slide_mm": [
+       -1.899,
+       -2.78
+      ]
+     },
+     "27": {
+      "turn_deg": 1.525,
+      "slide_mm": [
+       -4.222,
+       -1.905
+      ]
+     },
+     "16": {
+      "turn_deg": 1.525,
+      "slide_mm": [
+       -3.463,
+       -3.076
+      ]
+     },
+     "17": {
+      "turn_deg": -4.1,
+      "slide_mm": [
+       -3.463,
+       -3.076
+      ]
+     },
+     "28": {
+      "turn_deg": -4.1,
+      "slide_mm": [
+       -4.222,
+       -1.905
+      ]
+     },
+     "29": {
+      "turn_deg": 1.525,
+      "slide_mm": [
+       -4.222,
+       -1.905
+      ]
+     },
+     "18": {
+      "turn_deg": 1.525,
+      "slide_mm": [
+       -3.463,
+       -3.076
+      ]
+     },
+     "30": {
+      "turn_deg": 2.329,
+      "slide_mm": [
+       -4.222,
+       -1.905
+      ]
+     },
+     "19": {
+      "turn_deg": 2.329,
+      "slide_mm": [
+       -3.463,
+       -3.076
+      ]
+     },
+     "43": {
+      "turn_deg": 0.0,
+      "slide_mm": [
+       -36.0,
+       -2.0
+      ]
+     },
+     "46": {
+      "turn_deg": 0.0,
+      "slide_mm": [
+       -32.0,
+       3.0
+      ]
+     },
+     "49": {
+      "turn_deg": 0.0,
+      "slide_mm": [
+       -36.0,
+       59.0
+      ]
+     },
+     "13": {
+      "turn_deg": 0.0,
+      "slide_mm": [
+       -1.899,
+       -2.78
+      ]
+     },
+     "12": {
+      "turn_deg": 0.0,
+      "slide_mm": [
+       -1.899,
+       -2.78
+      ]
+     },
+     "14": {
+      "turn_deg": 0.0,
+      "slide_mm": [
+       -1.899,
+       -2.78
+      ]
+     },
+     "15": {
+      "turn_deg": 0.0,
+      "slide_mm": [
+       -1.899,
+       -2.78
+      ]
+     },
+     "47": {
+      "turn_deg": 0.0,
+      "slide_mm": [
+       -32.0,
+       3.0
+      ]
+     },
+     "44": {
+      "turn_deg": 0.0,
+      "slide_mm": [
+       -36.0,
+       -2.0
+      ]
+     },
+     "45": {
+      "turn_deg": 0.0,
+      "slide_mm": [
+       -36.0,
+       -2.0
+      ]
+     },
+     "51": {
+      "turn_deg": 0.0,
+      "slide_mm": [
+       -36.0,
+       59.0
+      ]
+     },
+     "50": {
+      "turn_deg": 0.0,
+      "slide_mm": [
+       -36.0,
+       59.0
+      ]
+     },
+     "48": {
+      "turn_deg": 0.0,
+      "slide_mm": [
+       -32.0,
+       3.0
+      ]
+     }
+    }
+   },
+   "seconds": 138.8
+  },
+  "joints_hold": {
+   "passed": true,
+   "details": "0 joint(s) apart, 0 target(s) missed",
+   "measured": {
+    "joints": 37,
+    "worst_apart_mm": 0.0012,
+    "apart": [],
+    "targets_missed": []
+   },
+   "seconds": 3.4
+  },
+  "no_new_overlap": {
+   "passed": true,
+   "details": "0 overlap(s) beyond what the original has",
+   "measured": {
+    "changed_solids": 1,
+    "moved_solids": 39,
+    "pairs_tested": 129,
+    "overlaps": []
+   },
+   "seconds": 124.2
+  },
+  "still_seated": {
+   "passed": true,
+   "details": "0 part(s) no longer seated",
+   "measured": {
+    "seats": 24,
+    "least_share": 0.946,
+    "loose": []
+   },
+   "seconds": 118.0
+  },
+  "running_clearance": {
+   "passed": true,
+   "details": "0 turning part(s) too close to the changed part",
+   "measured": {
+    "running_parts": 12,
+    "too_close": []
+   },
+   "seconds": 14.7
+  },
+  "rework_is_local": {
+   "passed": true,
+   "details": "",
+   "measured": {
+    "valid": true,
+    "inside_original_box": true,
+    "volume_ratio": 0.9856,
+    "area_changed_away_from_moves_mm2": 0.0
+   },
+   "seconds": 42.9
+  },
+  "stays_enclosed": {
+   "passed": true,
+   "details": "0.0006 of the lines from the covered parts get out",
+   "measured": {
+    "escape_share": 0.0006,
+    "watched_not_found": []
+   },
+   "seconds": 168.4
+  },
+  "fasteners_drivable": {
+   "passed": true,
+   "details": "0 screw(s) a driver can no longer reach as in the original",
+   "measured": {
+    "screws": 20,
+    "blocked": [],
+    "least_room_mm": 2.04
+   },
+   "seconds": 12.1
+  },
+  "threads_hold": {
+   "passed": true,
+   "details": "0 screw(s) no longer screwed into the changed part",
+   "measured": {
+    "threads": 10,
+    "least_share": 0.991,
+    "loose": []
+   },
+   "seconds": 66.5
+  },
+  "walls_hold": {
+   "passed": true,
+   "details": "",
+   "measured": {
+    "thin_area_mm2": 8.6,
+    "original_mm2": 20.0,
+    "added_mm2": -11.4
+   },
+   "seconds": 90.2
+  },
+  "stays_near": {
+   "passed": true,
+   "details": "0 part(s) further from where they belong than allowed",
+   "measured": {
+    "pairs": 0,
+    "routes": 1,
+    "too_far": []
+   },
+   "seconds": 4.0
+  },
+  "releases_along_x": {
+   "passed": true,
+   "details": "",
+   "measured": {
+    "unreached_mm2": 308.6,
+    "original_mm2": 277.8,
+    "added_mm2": 30.8
+   },
+   "seconds": 190.2
+  }
+ }
+}

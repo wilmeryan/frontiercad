@@ -2,7 +2,22 @@ VERSION := 0.1.0
 SANDBOX_IMAGE := frontiercad-sandbox:$(VERSION)
 GRADER_IMAGE := frontiercad-grader:$(VERSION)
 
-.PHONY: help install check lint typecheck release-check test test-modal images verify-images
+.PHONY: help install check lint typecheck release-check test test-modal images verify-images \
+	run score hard-list hard-test hard-demo hard-grade
+
+# Variables for `make run`, `make score` and `make hard-grade`; override on the command line.
+SOURCE ?= samples
+HARNESS ?= claude-code
+MODEL ?= sonnet
+EFFORT ?=
+N ?= 1
+BACKEND ?= docker
+WALL_CLOCK_S ?= 10800
+OUT ?= runs/$(notdir $(SOURCE))__$(HARNESS)__$(MODEL)
+TASK ?= actuator-motor-swap-made-plain
+FILE ?= hard/demo/actuator-motor-swap-made-plain/fail_sonnet_d.step
+ORDER ?=
+SANDBOX ?= modal
 
 help:
 	@echo "make install        install the locked development environment"
@@ -12,6 +27,12 @@ help:
 	@echo "make test-modal     also run the tests that create Modal sandboxes"
 	@echo "make images         build the sandbox and grader images"
 	@echo "make verify-images  run the self-test inside both images"
+	@echo "make run            run a model on a task source   SOURCE= HARNESS= MODEL= EFFORT= N= BACKEND=docker|modal"
+	@echo "make score          grade what a run handed in      SOURCE= OUT= BACKEND="
+	@echo "make hard-list      the five hard tasks and their demo files"
+	@echo "make hard-test      unit tests of the hard tasks' checks"
+	@echo "make hard-demo      grade one part the model handed in (fails the mould check)"
+	@echo "make hard-grade     grade a delivery   TASK= FILE= [ORDER=K-2206] [SANDBOX=modal|docker|none]"
 
 install:
 	uv sync --frozen
@@ -42,3 +63,23 @@ images:
 verify-images:
 	docker run --rm --network none $(SANDBOX_IMAGE) /opt/venv/bin/python /opt/frontiercad/verify_image.py sandbox
 	docker run --rm --network none $(GRADER_IMAGE) /opt/venv/bin/python /opt/frontiercad/verify_image.py grader
+
+run:
+	uv run frontiercad run --source $(SOURCE) --harness $(HARNESS) --model $(MODEL) $(if $(EFFORT),--effort $(EFFORT)) \
+		--n $(N) --backend $(BACKEND) --wall-clock-s $(WALL_CLOCK_S) --out $(OUT)
+
+score:
+	uv run frontiercad score --source $(SOURCE) --deliverables $(OUT)/deliverables --out $(OUT)/results.json --backend $(BACKEND)
+
+hard-list:
+	uv run python hard/grade.py list
+
+hard-test:
+	uv run pytest hard/verifiers/tests
+
+# The demo part fails one check, and grade.py exits 1 for a failing delivery: that is the expected outcome here.
+hard-demo:
+	-uv run python hard/grade.py grade actuator-motor-swap-made-plain hard/demo/actuator-motor-swap-made-plain/fail_sonnet_d.step
+
+hard-grade:
+	uv run python hard/grade.py grade $(TASK) $(FILE) $(if $(ORDER),--order $(ORDER)) --sandbox $(SANDBOX)
