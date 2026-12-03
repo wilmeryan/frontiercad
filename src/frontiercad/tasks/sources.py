@@ -24,6 +24,7 @@ from abc import ABC, abstractmethod
 from collections.abc import Generator
 from contextlib import AbstractContextManager, contextmanager
 from pathlib import Path
+from typing import Literal
 
 from pydantic import ValidationError
 
@@ -231,7 +232,8 @@ class BundleSource(TaskSource):
     @staticmethod
     def pack(directory: Path, tarball: Path) -> None:
         """Write a bundle directory as a tarball with a stable member order and metadata."""
-        with tarfile.open(tarball, "w:gz" if tarball.name.endswith(("gz", "tgz")) else "w") as out:
+        mode: Literal["w:gz", "w"] = "w:gz" if tarball.name.endswith(("gz", "tgz")) else "w"
+        with tarfile.open(tarball, mode) as out:
             for path in sorted(p for p in directory.rglob("*") if p.is_file()):
                 info = tarfile.TarInfo(path.relative_to(directory).as_posix())
                 info.size = path.stat().st_size
