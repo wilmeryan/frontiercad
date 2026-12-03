@@ -183,5 +183,5 @@ file says so. Grading runs in the grader image; build it first with `make images
    other than the standard one.
 4. To add a result to `baselines/`, open a pull request with the result file.
 
-Please do not publish task content from the gated set, and keep the canary string
+Please do not publish task content from a held-out set ([access.md](access.md)), and keep the canary string
 ([task card](task-card.md#canary-string)) with any benchmark data you store.

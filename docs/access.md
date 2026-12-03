@@ -1,17 +1,20 @@
-# Access to the gated task set
+# Held-out task sets
 
-Only the sample task in `samples/` is public. The scored task set is kept out of
-public view so that it stays useful as a held-out measurement.
+There is no held-out task set to request at present. Everything that exists is in this
+repository:
 
-## Requesting access
+- the sample task in [`samples/`](../samples);
+- the five hard tasks in [`hard/`](../hard/README.md), published whole with their hidden
+  files, as a worked example and not as a held-out measurement.
 
-Write to **wilmeryan@gmail.com** with:
+The environment is built so that a task set can be kept out of public view and handed
+out as bundles, and this page describes how that works for anyone who builds one. If
+you have a question about the tasks or want to talk about a held-out set, write to
+**wilmeryan@gmail.com**.
 
-- who you are and the organisation you work for;
-- what you plan to evaluate;
-- confirmation that you accept the terms below.
+## How a bundle is checked
 
-You will receive one or more task bundles. Check each one before use:
+A bundle is a tarball of task folders with a checksum. Check one before use:
 
 ```bash
 uv run frontiercad verify-bundle path/to/bundle.tar.gz
@@ -20,7 +23,7 @@ uv run frontiercad verify-bundle path/to/bundle.tar.gz
 The bundle name and checksum must match an entry in the release file you are
 reporting against (`releases/<version>.json`).
 
-## Terms
+## Terms for a held-out bundle
 
 - Do not publish, share or upload task content: prompts, input files, grader
   configurations or reference solutions.
@@ -32,4 +35,4 @@ reporting against (`releases/<version>.json`).
   `frontiercad score` and never mount the bundle into the agent's environment.
 - Report results as described in the [usage notes](usage.md#reporting-results).
 
-If you believe task content has leaked, please tell us at the same address.
+If you believe held-out task content has leaked, write to the address above.
