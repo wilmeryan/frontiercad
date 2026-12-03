@@ -10,6 +10,7 @@ dependencies = [
     "pydantic==2.14.3",
     "docker==7.2.0",
     "litellm==1.108.3",
+    "typer==0.29.3",
 ]
 
 [project.optional-dependencies]
@@ -75,7 +76,7 @@ line-length = 100
 target-version = "py311"
 src = ["src", "tests"]
 # Task data is content-addressed by its bundle checksum; never reformat it.
-extend-exclude = ["samples"]
+extend-exclude = ["samples", "hard/tasks", "hard/demo"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "N", "UP", "B", "A", "C4", "SIM", "PTH", "RUF", "S", "T20", "ANN"]
@@ -83,6 +84,9 @@ ignore = ["S101"]
 
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["S", "ANN401"]
+# The hard tasks' checks are numeric code written to a longer line; only the length is waived.
+"hard/verifiers/frontiercad_hard/**" = ["E501"]
+"hard/verifiers/tests/**" = ["S", "ANN401", "E501"]
 
 [tool.pyright]
 include = ["src", "tests", "docker"]
