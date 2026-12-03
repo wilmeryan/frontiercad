@@ -17,14 +17,14 @@ from itertools import combinations
 from pathlib import Path
 
 import numpy as np
-from frontiercad_hard.loads import material_cells
-from frontiercad_hard.moulding import Mesh
 from numpy.typing import NDArray
 from pydantic import BaseModel, ConfigDict, Field, JsonValue, field_validator
 from scipy import ndimage
 
 from frontiercad.geometry.model import SolidModel, Vec3
 from frontiercad.verifiers.base import CheckResult, Verifier
+from frontiercad_hard.loads import material_cells
+from frontiercad_hard.moulding import Mesh
 
 AXIS_DIRECTIONS: tuple[Vec3, ...] = (
     (1.0, 0.0, 0.0),

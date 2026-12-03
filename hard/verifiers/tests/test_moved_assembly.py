@@ -7,6 +7,9 @@ from pathlib import Path
 
 import cadquery as cq
 import pytest
+
+from conftest import ShapeWriter
+from frontiercad.verifiers.base import Verifier
 from frontiercad_hard.real_assembly import (
     JointsHold,
     NoNewOverlap,
@@ -15,9 +18,6 @@ from frontiercad_hard.real_assembly import (
     RunningClearance,
     StillSeated,
 )
-
-from conftest import ShapeWriter
-from frontiercad.verifiers.base import Verifier
 
 W = cq.Workplane
 A, B = (0.0, 0.0), (40.0, 0.0)  # (y, z) of the two shafts

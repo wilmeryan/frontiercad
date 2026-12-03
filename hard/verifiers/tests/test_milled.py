@@ -5,9 +5,9 @@ from __future__ import annotations
 
 import cadquery as cq
 import pytest
-from frontiercad_hard.milled import MilledParams, analyse
 
 from frontiercad.geometry.model import SolidModel
+from frontiercad_hard.milled import MilledParams, analyse
 
 PARAMS = MilledParams.model_validate(
     {

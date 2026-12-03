@@ -133,6 +133,7 @@ check listed. Sonnet passed all of these. Numbers for each:
 
 ```bash
 make install        # locked environment: uv, Python 3.11
+make doctor         # what is set up: uv, Docker, Modal, tokens
 make test           # unit tests of the environment
 make hard-test      # unit tests of the hard tasks' checks, about two minutes
 make hard-list      # the five tasks and their demo files
@@ -144,9 +145,13 @@ Grade any delivery, or run a model:
 ```bash
 make hard-grade TASK=actuator-motor-swap-cable FILE=hard/demo/actuator-motor-swap-cable/pass_sonnet_f.step
 
-export CLAUDE_CODE_OAUTH_TOKEN=...     # from `claude setup-token`
-make run SOURCE=hard/tasks MODEL=claude-sonnet-5-5 EFFORT=max BACKEND=modal
+cp .env.example .env                   # then fill in CLAUDE_CODE_OAUTH_TOKEN, from `claude setup-token`
+make hard-run   TASK=reducer-range-plain MODEL=claude-sonnet-5-5 EFFORT=max
+make hard-score TASK=reducer-range-plain MODEL=claude-sonnet-5-5
 ```
+
+Sandboxes run in local Docker when its daemon is up and on Modal otherwise; `BACKEND=`
+overrides.
 
 | To do this | You need |
 | --- | --- |

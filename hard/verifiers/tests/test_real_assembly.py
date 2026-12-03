@@ -7,9 +7,9 @@ from pathlib import Path
 
 import cadquery as cq
 import pytest
-from frontiercad_hard.real_assembly import NoNewOverlap, PartsUnchanged
 
 from conftest import ShapeWriter
+from frontiercad_hard.real_assembly import NoNewOverlap, PartsUnchanged
 
 W = cq.Workplane
 

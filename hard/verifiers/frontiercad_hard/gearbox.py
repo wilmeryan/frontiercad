@@ -55,9 +55,6 @@ from pathlib import Path
 
 import cadquery as cq
 import numpy as np
-from frontiercad_hard.fabricated import flat_faces
-from frontiercad_hard.moulding import Mesh
-from frontiercad_hard.real_assembly import Layout, match_fixed
 from numpy.typing import NDArray
 from OCP.BRepGProp import BRepGProp
 from OCP.BRepMesh import BRepMesh_IncrementalMesh
@@ -68,6 +65,9 @@ from pydantic import BaseModel, ConfigDict, Field, JsonValue
 from frontiercad.geometry.model import SolidModel, Vec3
 from frontiercad.tasks.models import FileName
 from frontiercad.verifiers.base import CandidateError, CheckResult, Verifier
+from frontiercad_hard.fabricated import flat_faces
+from frontiercad_hard.moulding import Mesh
+from frontiercad_hard.real_assembly import Layout, match_fixed
 
 Array = NDArray[np.float64]
 
