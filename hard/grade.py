@@ -1,8 +1,10 @@
-"""Grade one deliverable of a hard task with the task's own hidden checks, on this machine.
+"""Grade one deliverable of a hard task with the task's own hidden checks.
 
     uv run python hard/grade.py list
     uv run python hard/grade.py grade <task id> <deliverable> [--out report.json]
                                       [--order K-xxxx ...] [--sandbox modal|docker|none]
+                                      [--checks local|modal]
+    uv run python hard/grade.py score <run dir> [--sandbox ...] [--checks ...]
 
 ``grade`` may be left out: ``hard/grade.py <task id> <deliverable>`` does the same.
 
@@ -25,87 +27,117 @@ the sandbox image on Modal without network; only the program, ``catalogue.py`` a
 order's files leave this machine. ``docker`` runs it in the local sandbox image
 (``make images``). ``none`` runs it on this machine with this interpreter: that is
 UNTRUSTED CODE running with your rights, so use it only for a program you wrote.
-The checks always run here.
+
+``--checks`` says where the checks run. ``local`` (the default) runs them here: about 12
+minutes and 1 GB for a model. ``modal`` runs them in the grader image on Modal without
+network, one container per model, the hidden orders of a program side by side; the
+candidate, the task's hidden files and ``hard/verifiers`` are copied there.
 """
 
 from __future__ import annotations
 
 import contextlib
 import json
-import os
 import shutil
 import subprocess
 import sys
 import time
+from collections.abc import Callable
+from concurrent.futures import ThreadPoolExecutor
 from enum import StrEnum
 from pathlib import Path
 from typing import Annotated
 
+import checks as hard_checks
 import typer
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent
 TASKS = HERE / "tasks"
-VERIFIER_MODULES = (
-    "frontiercad_hard.real_assembly",
-    "frontiercad_hard.gearbox",
-    "frontiercad_hard.milled",
-    "frontiercad_hard.doweled",
-)
 # What the range tasks' brief promises a program: see each task's prompt.
 PROGRAM_TIME_S = 300
 PROGRAM_CPUS, PROGRAM_MEMORY_GB = 2, 4
-GIVEN = ("pinion_shaft", "gear_shaft", "machine")  # the order's own parts
 DOCKER_IMAGE = "frontiercad-sandbox:0.1.0"
 IMAGE_PYTHON = "/opt/venv/bin/python"
-PINS_CHECK = "cover_doweled"
+# The checks on Modal: one grader container per model. A model takes about 12 minutes on
+# one core here or there (the checks use one core); the limit leaves room for a slow one.
+CHECKS_TIME_S = 3600
+CHECKS_CPUS, CHECKS_MEMORY_GB = 2, 4
+GRADER_UID = 1000
+JOB = "/grading"
 
-Report = dict[str, dict[str, object]]
+Say = Callable[[str], None]
 
 
-def say(text: str) -> None:
-    sys.stdout.write(text + "\n")
-    sys.stdout.flush()
+say = hard_checks.say
 
 
 def load_verifiers() -> None:
-    """Make the hard tasks' checks known to the benchmark's registry."""
-    sys.path.insert(0, str(HERE / "verifiers"))
-    wanted = [m for m in os.environ.get("FRONTIERCAD_VERIFIER_MODULES", "").split(",") if m]
-    wanted += [m for m in VERIFIER_MODULES if m not in wanted]
-    os.environ["FRONTIERCAD_VERIFIER_MODULES"] = ",".join(wanted)
+    hard_checks.load_verifiers(HERE / "verifiers")
 
 
-def run_checks(step: Path, hidden: Path, checks: list[dict[str, object]]) -> Report:
-    """Every check on one model. A check that cannot run fails."""
-    from frontiercad.verifiers.registry import default_registry
+def checks_on_modal(
+    mode: str, candidate: Path, hidden: Path, order: str | None, tell: Say
+) -> dict[str, object]:
+    """Run ``checks.py`` on one model in a grader container on Modal, without network."""
+    import modal
 
-    registry = default_registry()
-    report: Report = {}
-    for check in checks:
-        name = str(check["name"])
-        start = time.time()
-        try:
-            result = registry.get(str(check["verifier"])).run(step, hidden, check["params"])
-            row: dict[str, object] = {
-                "passed": result.passed,
-                "details": result.details,
-                "measured": result.measured,
-            }
-        except Exception as error:  # whatever stops a check, the check fails
-            row = {"passed": False, "details": f"{type(error).__name__}: {error}", "measured": None}
-        row["seconds"] = round(time.time() - start, 1)
-        report[name] = row
-        verdict = "pass" if row["passed"] else "FAIL"
-        say(f"  {name:22s} {verdict}  {row['seconds']:6.1f} s  {row['details']}")
-    return report
+    from frontiercad.results.grading import DEFAULT_GRADER_DOCKERFILE
+    from frontiercad.sandbox.modal_backend import DEFAULT_MODAL_APP, drop_privileges, modal_image
+
+    files = {f"{JOB}/checks.py": HERE / "checks.py", f"{JOB}/candidate.step": candidate}
+    package = HERE / "verifiers" / "frontiercad_hard"
+    files |= {f"{JOB}/verifiers/frontiercad_hard/{p.name}": p for p in package.glob("*.py")}
+    files |= {
+        f"{JOB}/hidden/{p.relative_to(hidden).as_posix()}": p
+        for p in hidden.rglob("*")
+        if p.is_file()
+    }
+    app = modal.App.lookup(DEFAULT_MODAL_APP, create_if_missing=True)
+    sandbox = modal.Sandbox.create(
+        "sleep",
+        "infinity",
+        app=app,
+        image=modal_image(str(REPO / DEFAULT_GRADER_DOCKERFILE), context_dir=REPO),
+        timeout=CHECKS_TIME_S + 300,
+        cpu=CHECKS_CPUS,
+        memory=CHECKS_MEMORY_GB * 1024,
+        block_network=True,
+    )
+    result: dict[str, object] | None = None
+    try:
+        for target, path in files.items():
+            sandbox.filesystem.make_directory(target.rsplit("/", 1)[0], create_parents=True)
+            sandbox.filesystem.write_bytes(path.read_bytes(), target)
+        owner = f"{GRADER_UID}:{GRADER_UID}"
+        sandbox.exec("install", "-d", "-o", str(GRADER_UID), f"{JOB}/work").wait()
+        sandbox.exec("chown", "-R", owner, f"{JOB}/hidden", f"{JOB}/candidate.step").wait()
+        command = [IMAGE_PYTHON, f"{JOB}/checks.py", mode, f"{JOB}/candidate.step", f"{JOB}/hidden"]
+        command += [*([order] if order else []), f"{JOB}/work"]
+        process = sandbox.exec(
+            *drop_privileges("grader", GRADER_UID, command), timeout=CHECKS_TIME_S
+        )
+        for line in process.stdout:
+            for part in line.splitlines():
+                if part.startswith(hard_checks.REPORT_MARK):
+                    result = json.loads(part[len(hard_checks.REPORT_MARK) :])
+                elif part.strip():
+                    tell(part)
+        errors = process.stderr.read()
+        process.wait()
+    finally:
+        sandbox.terminate()
+    if result is None:
+        raise SystemExit(f"the checks on Modal did not finish: {errors[-800:]}")
+    return result
 
 
-def grade_step(task: Path, step: Path) -> dict[str, object]:
-    checks = json.loads((task / "hidden" / "grader.json").read_text())["checks"]
-    report = run_checks(step, task / "hidden", checks)
-    failed = [name for name, row in report.items() if not row["passed"]]
-    return {"passed": not failed, "failed": failed, "checks": report}
+def grade_step(task: Path, step: Path, where: str) -> dict[str, object]:
+    if where == "modal":
+        return checks_on_modal("step", step, task / "hidden", None, say)
+    work = REPO / "runs" / "hard-grade" / task.name / step.stem
+    work.mkdir(parents=True, exist_ok=True)
+    return hard_checks.check_model(step, task / "hidden", work)
 
 
 def prepare(task: Path, program: Path, order: str, work: Path) -> None:
@@ -200,58 +232,52 @@ def run_on_host(work: Path, order: str) -> str:
 RUNNERS = {"modal": run_on_modal, "docker": run_in_docker, "none": run_on_host}
 
 
-def assembled(work: Path, order: str) -> Path:
-    """The program's parts with the order's shafts and machine part put beside them."""
-    import cadquery as cq
-
-    from frontiercad.geometry.model import SolidModel
-
-    shapes: list[cq.Shape] = []
-    for path in (work / "out.step", *(work / f"{order}_{name}.step" for name in GIVEN)):
-        found = cq.importers.importStep(str(path)).solids().vals()
-        shapes += [s for s in found if isinstance(s, cq.Shape)]
-    to = work / "assembled.step"
-    SolidModel.from_cadquery(cq.Compound.makeCompound(shapes)).to_step(to)
-    return to
-
-
-def grade_order(task: Path, program: Path, order: str, work: Path, sandbox: str) -> dict:
+def grade_order(
+    task: Path, program: Path, order: str, work: Path, sandbox: str, where: str, tell: Say
+) -> dict:
     hidden = task / "hidden" / "orders" / order
     prepare(task, program, order, work)
     start = time.time()
     output = RUNNERS[sandbox](work, order)
     took = round(time.time() - start)
-    say(f"{order}: program ran {took} s ({sandbox})")
-    try:
-        step = assembled(work, order)
-    except Exception as error:  # nothing written, or not readable as STEP
-        say(f"  no model: {output[-300:] or error}")
+    tell(f"{order}: program ran {took} s ({sandbox})")
+    out = work / "out.step"
+    if not out.exists():
+        tell(f"  no model: {output[-300:]}")
         return {"passed": False, "failed": ["no model"], "program_s": took, "said": output}
-    checks = json.loads((hidden / "grader.json").read_text())["checks"]
-    if (hidden / "pins.json").exists():
-        # The older checks do not know a locating pin (a solid that is neither given nor
-        # one of their catalogue parts is a custom part to them): they read the model
-        # with its pins left out, and the pins are read on the whole model.
-        from frontiercad_hard.doweled import without_pins
-
-        bare = work / "assembled_without_pins.step"
-        left_out = without_pins(step, hidden / "pins.json", bare)
-        say(f"  {left_out} pin(s) left out for the checks that do not know a pin")
-        report = run_checks(bare, hidden, [c for c in checks if c["verifier"] != PINS_CHECK])
-        report |= run_checks(step, hidden, [c for c in checks if c["verifier"] == PINS_CHECK])
+    if where == "modal":
+        result = checks_on_modal("order", out, hidden, order, tell)
     else:
-        report = run_checks(step, hidden, checks)
-    failed = [name for name, row in report.items() if not row["passed"]]
-    return {"passed": not failed, "failed": failed, "program_s": took, "checks": report}
+        result = hard_checks.check_order(out, hidden, order, work, tell)
+    if "checks" not in result:  # what it wrote cannot be read as STEP
+        tell(f"  no model: {result.get('error', '')}")
+        return {"passed": False, "failed": ["no model"], "program_s": took, "said": output}
+    return {
+        "passed": result["passed"],
+        "failed": result["failed"],
+        "program_s": took,
+        "checks": result["checks"],
+    }
 
 
-def grade_program(task: Path, program: Path, orders: list[str], sandbox: str) -> dict:
+def grade_program(task: Path, program: Path, orders: list[str], sandbox: str, where: str) -> dict:
     listed = list(json.loads((task / "hidden" / "orders.json").read_text())["hidden"])
     unknown = [o for o in orders if o not in listed]
     if unknown:
         raise SystemExit(f"not a hidden order of this task: {unknown}; it has {listed}")
     work = REPO / "runs" / "hard-grade" / task.name / program.stem
-    rows = {o: grade_order(task, program, o, work / o, sandbox) for o in orders or listed}
+    todo = orders or listed
+
+    def one(order: str, tell: Say) -> dict:
+        return grade_order(task, program, order, work / order, sandbox, where, tell)
+
+    if where == "modal" and len(todo) > 1:
+        # One container per order, side by side; each line says which order it is about.
+        with ThreadPoolExecutor(max_workers=len(todo)) as pool:
+            jobs = {o: pool.submit(one, o, lambda text, o=o: say(f"[{o}] {text}")) for o in todo}
+            rows = {o: job.result() for o, job in jobs.items()}
+    else:
+        rows = {o: one(o, say) for o in todo}
     failed = [f"{o}: {name}" for o, row in rows.items() for name in row["failed"]]
     return {"passed": not failed, "failed": failed, "orders": rows}
 
@@ -260,6 +286,14 @@ class Sandbox(StrEnum):
     MODAL = "modal"
     DOCKER = "docker"
     NONE = "none"
+
+
+class Checks(StrEnum):
+    LOCAL = "local"
+    MODAL = "modal"
+
+
+CHECKS_HELP = "where the checks run: on this machine, or in the grader image on Modal"
 
 
 # One line on each task, for ``list``; a task folder without a line here is still listed.
@@ -327,35 +361,39 @@ def grade(
             "(none: on this machine, untrusted)",
         ),
     ] = Sandbox.MODAL,
+    checks: Annotated[Checks, typer.Option("--checks", help=CHECKS_HELP)] = Checks.LOCAL,
 ) -> None:
     """Grade one deliverable. Exits 0 if every check passes, 1 if not.
 
-    A STEP file takes about 12 minutes, a program about 10 per hidden order.
+    With the checks here, a STEP file takes about 12 minutes and a program about 10 per
+    hidden order. With --checks modal they run in the grader image on Modal, the hidden
+    orders of a program side by side.
 
     A handed-in program is untrusted code and runs on Modal by default.
     Only the program, catalogue.py and the order's files leave this machine.
-    The checks always run here.
     """
     task = TASKS / task_id
     if not (task / "task.json").exists():
         raise typer.BadParameter(f"no task {task_id!r} under {TASKS}; there are {task_ids()}")
     if not deliverable.is_file():
         raise typer.BadParameter(f"no such file: {deliverable}")
-    result = grade_one(task_id, deliverable, list(order or []), sandbox.value)
+    result = grade_one(task_id, deliverable, list(order or []), sandbox.value, checks.value)
     if out is not None:
         out.write_text(json.dumps(result, indent=1) + "\n")
     raise typer.Exit(0 if result["passed"] else 1)
 
 
-def grade_one(task_id: str, deliverable: Path, orders: list[str], sandbox: str) -> dict:
+def grade_one(
+    task_id: str, deliverable: Path, orders: list[str], sandbox: str, where: str = "local"
+) -> dict:
     """Grade one deliverable of one task and say the verdict."""
     task = TASKS / task_id
     deliverable = deliverable.resolve()
     load_verifiers()
     if (task / "hidden" / "orders.json").exists():
-        result = grade_program(task, deliverable, orders, sandbox)
+        result = grade_program(task, deliverable, orders, sandbox, where)
     else:
-        result = grade_step(task, deliverable)
+        result = grade_step(task, deliverable, where)
     result = {"task": task_id, "deliverable": deliverable.name, **result}
     say(f"{task_id}: {'PASS' if result['passed'] else 'FAIL'} {result['failed'] or ''}")
     return result
@@ -370,6 +408,7 @@ def score(
     sandbox: Annotated[
         Sandbox, typer.Option("--sandbox", help="program tasks: where a handed-in program runs")
     ] = Sandbox.MODAL,
+    checks: Annotated[Checks, typer.Option("--checks", help=CHECKS_HELP)] = Checks.LOCAL,
 ) -> None:
     """Grade everything a run handed in for the hard tasks.
 
@@ -395,7 +434,7 @@ def score(
         if target.exists():  # a rerun picks up where it stopped
             result = json.loads(target.read_text())
         else:
-            result = grade_one(name, deliverable, [], sandbox.value)
+            result = grade_one(name, deliverable, [], sandbox.value, checks.value)
             target.write_text(json.dumps(result, indent=1) + "\n")
         passed.setdefault(name, []).append(bool(result["passed"]))
     for name, verdicts in passed.items():

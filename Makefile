@@ -25,6 +25,8 @@ TASK ?= actuator-motor-swap-made-plain
 FILE ?= hard/demo/actuator-motor-swap-made-plain/fail_sonnet_d.step
 ORDER ?=
 SANDBOX ?= modal
+# Where the hard tasks' checks run: local, or modal (the grader image on Modal).
+CHECKS ?= local
 
 help:
 	@echo "make install        install the locked development environment"
@@ -40,7 +42,7 @@ help:
 	@echo "make hard-list      the five hard tasks and their demo files"
 	@echo "make hard-test      unit tests of the hard tasks' checks"
 	@echo "make hard-demo      grade one part the model handed in (fails the mould check)"
-	@echo "make hard-grade     grade a delivery   TASK= FILE= [ORDER=K-2206] [SANDBOX=modal|docker|none]"
+	@echo "make hard-grade     grade a delivery   TASK= FILE= [ORDER=K-2206] [SANDBOX=modal|docker|none] [CHECKS=local|modal]"
 	@echo "make hard-run       run a model on one hard task   TASK= MODEL= EFFORT= N= BACKEND="
 	@echo "make hard-score     grade what hard-run handed in  TASK= MODEL= (or OUT=<run dir>)"
 
@@ -89,10 +91,10 @@ hard-test:
 
 # The demo part fails one check, and grade.py exits 1 for a failing delivery: that is the expected outcome here.
 hard-demo:
-	-uv run python hard/grade.py grade actuator-motor-swap-made-plain hard/demo/actuator-motor-swap-made-plain/fail_sonnet_d.step
+	-uv run python hard/grade.py grade actuator-motor-swap-made-plain hard/demo/actuator-motor-swap-made-plain/fail_sonnet_d.step --checks $(CHECKS)
 
 hard-grade:
-	uv run python hard/grade.py grade $(TASK) $(FILE) $(if $(ORDER),--order $(ORDER)) --sandbox $(SANDBOX)
+	uv run python hard/grade.py grade $(TASK) $(FILE) $(if $(ORDER),--order $(ORDER)) --sandbox $(SANDBOX) --checks $(CHECKS)
 
 # One hard task on its own: the loader takes a folder of task folders, so the task is linked into runs/.
 HARD_OUT = runs/hard__$(TASK)__$(HARNESS)__$(MODEL)
@@ -102,7 +104,7 @@ hard-run:
 		--n $(N) --backend $(BACKEND) --wall-clock-s $(WALL_CLOCK_S) --out $(HARD_OUT)
 
 hard-score:
-	uv run python hard/grade.py score $(if $(filter-out runs/$(notdir $(SOURCE))__$(HARNESS)__$(MODEL),$(OUT)),$(OUT),$(HARD_OUT)) --sandbox $(SANDBOX)
+	uv run python hard/grade.py score $(if $(filter-out runs/$(notdir $(SOURCE))__$(HARNESS)__$(MODEL),$(OUT)),$(OUT),$(HARD_OUT)) --sandbox $(SANDBOX) --checks $(CHECKS)
 
 doctor:
 	@VERSION=$(VERSION) scripts/doctor.sh
