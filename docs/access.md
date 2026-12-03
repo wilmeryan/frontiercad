@@ -5,7 +5,7 @@ public view so that it stays useful as a held-out measurement.
 
 ## Requesting access
 
-Write to **frontiercad-access@example.org** (placeholder address) with:
+Write to **wilmeryan@gmail.com** with:
 
 - who you are and the organisation you work for;
 - what you plan to evaluate;
