@@ -37,11 +37,13 @@ import shutil
 import subprocess
 import sys
 import time
+from collections.abc import Mapping
 from enum import StrEnum
 from pathlib import Path
-from typing import Annotated
+from typing import Annotated, cast
 
 import typer
+from pydantic import JsonValue
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent
@@ -86,7 +88,9 @@ def run_checks(step: Path, hidden: Path, checks: list[dict[str, object]]) -> Rep
         name = str(check["name"])
         start = time.time()
         try:
-            result = registry.get(str(check["verifier"])).run(step, hidden, check["params"])
+            result = registry.get(str(check["verifier"])).run(
+                step, hidden, cast("Mapping[str, JsonValue]", check["params"])
+            )
             row: dict[str, object] = {
                 "passed": result.passed,
                 "details": result.details,

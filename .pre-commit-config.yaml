@@ -15,6 +15,12 @@ repos:
         language: system
         types_or: [python, pyi]
         require_serial: true
+      - id: ty
+        name: ty check
+        entry: uv run ty check
+        language: system
+        types_or: [python, pyi]
+        pass_filenames: false
       - id: release-check
         name: frontiercad release-check
         entry: uv run frontiercad release-check 0.1.0
