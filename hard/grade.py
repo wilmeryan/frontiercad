@@ -278,7 +278,7 @@ ABOUT = {
 }
 DEMO = HERE / "demo"
 DEMO_KINDS = (".step", ".py")
-COMMAND_NAMES = ("grade", "list")
+COMMAND_NAMES = ("grade", "list", "score")
 
 app = typer.Typer(
     name="hard/grade.py",
@@ -345,17 +345,66 @@ def grade(
         raise typer.BadParameter(f"no task {task_id!r} under {TASKS}; there are {task_ids()}")
     if not deliverable.is_file():
         raise typer.BadParameter(f"no such file: {deliverable}")
+    result = grade_one(task_id, deliverable, list(order or []), sandbox.value)
+    if out is not None:
+        out.write_text(json.dumps(result, indent=1) + "\n")
+    raise typer.Exit(0 if result["passed"] else 1)
+
+
+def grade_one(task_id: str, deliverable: Path, orders: list[str], sandbox: str) -> dict:
+    """Grade one deliverable of one task and say the verdict."""
+    task = TASKS / task_id
     deliverable = deliverable.resolve()
     load_verifiers()
     if (task / "hidden" / "orders.json").exists():
-        result = grade_program(task, deliverable, list(order or []), sandbox.value)
+        result = grade_program(task, deliverable, orders, sandbox)
     else:
         result = grade_step(task, deliverable)
     result = {"task": task_id, "deliverable": deliverable.name, **result}
     say(f"{task_id}: {'PASS' if result['passed'] else 'FAIL'} {result['failed'] or ''}")
-    if out is not None:
-        out.write_text(json.dumps(result, indent=1) + "\n")
-    raise typer.Exit(0 if result["passed"] else 1)
+    return result
+
+
+@app.command("score")
+def score(
+    run_dir: Annotated[
+        Path,
+        typer.Argument(help="a run directory written by `frontiercad run --source hard/tasks`"),
+    ],
+    sandbox: Annotated[
+        Sandbox, typer.Option("--sandbox", help="program tasks: where a handed-in program runs")
+    ] = Sandbox.MODAL,
+) -> None:
+    """Grade everything a run handed in for the hard tasks.
+
+    Reads <run dir>/deliverables/<task>/attempt_<k>.step or .py, writes one report per
+    attempt to <run dir>/hard-reports/, and prints passed attempts per task. An attempt
+    that handed in nothing has no file and counts as failed; it is not listed here.
+    Exits 0 if every attempt found passes, 1 if not.
+    """
+    found = sorted(
+        p
+        for name in task_ids()
+        for p in (run_dir / "deliverables" / name).glob("attempt_*")
+        if p.suffix in DEMO_KINDS
+    )
+    if not found:
+        raise typer.BadParameter(f"no deliverables of a hard task under {run_dir / 'deliverables'}")
+    reports = run_dir / "hard-reports"
+    reports.mkdir(exist_ok=True)
+    passed: dict[str, list[bool]] = {}
+    for deliverable in found:
+        name = deliverable.parent.name
+        target = reports / f"{name}__{deliverable.stem}.json"
+        if target.exists():  # a rerun picks up where it stopped
+            result = json.loads(target.read_text())
+        else:
+            result = grade_one(name, deliverable, [], sandbox.value)
+            target.write_text(json.dumps(result, indent=1) + "\n")
+        passed.setdefault(name, []).append(bool(result["passed"]))
+    for name, verdicts in passed.items():
+        say(f"{name}: {sum(verdicts)} of {len(verdicts)} handed-in attempts pass")
+    raise typer.Exit(0 if all(all(v) for v in passed.values()) else 1)
 
 
 def main(argv: list[str] | None = None) -> int:
