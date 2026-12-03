@@ -1,0 +1,16 @@
+{
+  "version": "0.1.0",
+  "limits": {
+    "max_turns": 30,
+    "max_output_tokens": 32000
+  },
+  "standard_prompt_sha256": "6036edb046d3cb29195032bba072a9d2efe87a675ca098a8ef6b44cad33d9597",
+  "scorer_digest": "2a3760350e303002ff24ba1f46b887d4fbda51f2938c0646db200cea5380d707",
+  "bundles": [
+    {
+      "name": "samples",
+      "checksum": "b3735eb0d82e5c8ba7acd64774a85c63d300e0f6a8195a7572c1775cc35a94d2",
+      "path": "samples"
+    }
+  ]
+}

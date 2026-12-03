@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+dist/
+build/
+*.egg-info/
+runs/
+results*.json
+.env
+.env.*
+.claude/
+*.pkl
+.mypy_cache/

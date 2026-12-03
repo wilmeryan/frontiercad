@@ -1,0 +1,92 @@
+[project]
+name = "frontiercad"
+version = "0.1.0"
+description = "A physical-engineering benchmark for AI agents: design CAD parts in a sandbox, graded by programmatic checks on the exported STEP file."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    "pydantic==2.14.3",
+    "docker==7.2.0",
+    "litellm==1.108.3",
+]
+
+[project.optional-dependencies]
+# Run sandboxes and grading on Modal instead of the local Docker daemon.
+modal = ["modal==1.6.3"]
+
+[project.scripts]
+frontiercad = "frontiercad.cli:main"
+
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/frontiercad"]
+
+# Dependency groups are what the container images install (see docker/).
+# `cad` is the geometry kernel shared by the tool server and the verifiers.
+[dependency-groups]
+cad = [
+    "pydantic==2.14.3",
+    "cadquery==2.8.0",
+    "cadquery-ocp==7.9.3.1.1",
+    "trimesh==5.2.0",
+    "numpy==2.4.6",
+    "scipy==1.17.1",
+]
+sandbox = [
+    { include-group = "cad" },
+    "fastmcp==4.1.6",
+    "pillow==13.0.0",
+]
+grader = [
+    { include-group = "cad" },
+    "gmsh==4.15.2",
+]
+dev = [
+    "modal==1.6.3",
+    { include-group = "sandbox" },
+    { include-group = "grader" },
+    "cadquery-ocp-stubs==7.9.3.1.1",
+    "types-docker==7.2.0.20261102",
+    "pytest==9.2.0",
+    "pyright==1.1.414",
+    "ruff==0.17.4",
+    "pre-commit==4.7.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = [
+    # LiteLLM declares TypedDicts that pydantic warns about at import time.
+    "ignore:.*ReadOnly.*:UserWarning:pydantic._internal._generate_schema",
+]
+markers = [
+    "docker: needs a running Docker daemon and the frontiercad images (skipped otherwise)",
+    "modal: creates real Modal sandboxes; runs only with FRONTIERCAD_MODAL_TESTS=1",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+# Task data is content-addressed by its bundle checksum; never reformat it.
+extend-exclude = ["samples"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B", "A", "C4", "SIM", "PTH", "RUF", "S", "T20", "ANN"]
+ignore = ["S101"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S", "ANN401"]
+
+[tool.pyright]
+include = ["src", "tests", "docker"]
+pythonVersion = "3.11"
+typeCheckingMode = "standard"
+venvPath = "."
+venv = ".venv"

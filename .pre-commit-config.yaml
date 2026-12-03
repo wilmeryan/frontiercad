@@ -1,0 +1,23 @@
+# Hooks run the tools from the locked uv environment, so their versions are the
+# ones pinned in pyproject.toml / uv.lock.
+repos:
+  - repo: local
+    hooks:
+      - id: ruff-check
+        name: ruff check
+        entry: uv run ruff check --force-exclude
+        language: system
+        types_or: [python, pyi]
+        require_serial: true
+      - id: ruff-format
+        name: ruff format
+        entry: uv run ruff format --check --force-exclude
+        language: system
+        types_or: [python, pyi]
+        require_serial: true
+      - id: release-check
+        name: frontiercad release-check
+        entry: uv run frontiercad release-check 0.1.0
+        language: system
+        pass_filenames: false
+        always_run: true
