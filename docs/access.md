@@ -30,6 +30,6 @@ reporting against (`releases/<version>.json`).
 - Keep the `hidden/` directories away from the agent under test. The tooling in this
   repository does that for you; if you use your own harness, score with
   `frontiercad score` and never mount the bundle into the agent's environment.
-- Report results as described in the [README](../README.md#reporting-results).
+- Report results as described in the [usage notes](usage.md#reporting-results).
 
 If you believe task content has leaked, please tell us at the same address.
