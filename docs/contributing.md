@@ -4,21 +4,21 @@
 
 - **Object-oriented, with abstract base classes.** Every extension point is an
   `abc.ABC`; implementations inherit from it. Do not use `typing.Protocol`.
-- **Tests are the bar.** Code is accepted on what it does: `make test` must pass,
-  including the Docker tests. Keep type hints, since they document the interfaces;
-  `make typecheck` runs [ty](https://docs.astral.sh/ty/) on the package, `hard/grade.py` and the
-  image scripts, and is part of `make check` and of CI. `make typecheck-all` also reports on the
-  tests and the hard tasks' checks; that one is advisory.
+- **Tested.** Every public class has unit tests, and `make test` must pass, including
+  the Docker tests.
+- **Typed.** `make typecheck` runs [ty](https://docs.astral.sh/ty/) on the package, the
+  grading command and the image scripts, as part of `make check` and of CI.
+  `make typecheck-all` adds the tests and the hard tasks' checks; it is advisory.
 - **Deterministic.** Anything random takes an explicit seed.
-- **Tested.** Every public class has unit tests.
 - **No secrets on disk.** Read credentials from environment variables. Never write
   them to an image, the repository, a log, a trajectory or a result file.
-- **Public repository.** Do not add task content beyond `samples/`.
+- **Public repository.** The published tasks are the ones in `samples/` and `hard/`. Never
+  commit content from a held-out set.
 
 ```bash
 uv sync --frozen
 uv run pre-commit install
-make check          # ruff and the release check
+make check          # ruff, ty and the release check
 make test           # Docker tests run when the images are built, otherwise skip
 ```
 

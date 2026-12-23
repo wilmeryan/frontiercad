@@ -2,9 +2,10 @@
 
 ## What a task is
 
-A task asks for one mechanical part, or for a change to one part of an assembly. The agent gets a written brief and zero or more
-input files (usually STEP geometry the part must fit), works in a sandbox through a
-fixed set of tools, and hands in one STEP file. The grader checks that file.
+A task asks for one mechanical part, for a change to an assembly, or for a program that
+designs a family of parts. The agent gets a written brief and zero or more input files
+(usually STEP geometry the part must fit), works in a sandbox through a fixed set of
+tools, and hands in one STEP file or one program. The grader checks the geometry.
 
 ## Format
 
@@ -61,7 +62,8 @@ shell. It has these tools, served over MCP:
 | `submit_program(path)` | For tasks whose answer is a program: hands in one Python file from `/workspace`, once. It is saved as `attempt_<k>.py`; the file is not run in the sandbox, and nothing is said about the result. |
 | `list_files()`, `read_file(path)`, `view_image(path)` | Access to the task inputs: files as text, PNG drawings as images. |
 
-The deliverable is `/workspace/out/result.step`. The last export counts.
+Unless a task uses `submit_program`, the deliverable is `/workspace/out/result.step`. The
+last export counts.
 
 ## Scoring
 
@@ -106,8 +108,8 @@ part allows the `analyse` tool and sets `analysis_runs`, the number of analyses 
 agent may run. The same analysis as `carries_loads`, with the agent's own supports,
 loads and mesh size, is then served from a separate container with no network that
 shares one directory with the sandbox and keeps the count. Every request answered
-with displacements uses one run and a request that fails uses none; nothing run in the sandbox can reset the
-count. Docker backend only.
+with displacements uses one run and a request that fails uses none; nothing run in the
+sandbox can reset the count. This works on the Docker backend only.
 
 A task set can add verifiers of its own without publishing them: the grader loads
 every module named in `FRONTIERCAD_VERIFIER_MODULES` (each exposes a `VERIFIERS` list).

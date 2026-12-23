@@ -1,4 +1,4 @@
-"""Checks on a delivered assembly built from a real, published one. Experimental.
+"""Checks on a delivered assembly built from a real, published one.
 
 The agent hands in one STEP file holding every part of a sub-assembly, each as a solid in
 its place. Most parts must come back exactly as they were given ("fixed" parts); a few
@@ -34,7 +34,7 @@ its axis, with the free run in front of its head that the original has. Exact sh
 ``walls_hold``: the changed part has no thin wall that the original does not have.
 
 Solids are matched by shape, not by name, so the order and naming of the delivery do
-not matter. See REAL_ASSEMBLY_TASKS.md, section 6.
+not matter.
 """
 
 from __future__ import annotations
@@ -66,9 +66,9 @@ from frontiercad.tasks.models import FileName
 from frontiercad.verifiers.base import CheckResult, Verifier
 
 SURFACE_SAMPLES = 24  # points of each solid's surface tested against its match, each way
-# How far a mesh may sit from the surface it stands for. Was 0.01 until 17 Nov 2026: with limits of 0.03 to 0.06 mm and a 90 % seat share
-# that gave two false failures in eleven attempts (a copied feature turned a few degrees read 0.08 mm deeper and 5 % less seated).
-# At 0.0025 every verdict of that night was stable. Baselines measured at 0.01 must be measured again.
+# How far a mesh may sit from the surface it stands for. The limits it is read against are 0.03 to 0.06 mm and a 90 % seat share, and
+# 0.01 is too coarse for them: a copied feature turned a few degrees read 0.08 mm deeper and 5 % less seated, which failed two sound
+# parts in eleven. Verdicts are stable at 0.0025. Allowances in a task's grader.json must be measured at this same tolerance.
 MESH_TOLERANCE_MM = 0.0025
 CONFIRM_AT_MOST = 300  # flagged points of one surface put to the winding-number test
 SAMPLE_EDGE_MM = 0.5  # spacing of the surface samples tested for being inside another solid
@@ -423,7 +423,7 @@ GAP_READING_MM = 0.03
 def _sound_triangles(solid: SolidModel) -> tuple[np.ndarray, np.ndarray]:
     """The solid's triangles, none of them reaching outside the solid itself.
 
-    The mesher now and then puts one vertex of a face far off the face (17 Nov 2026: on a delivered shell one triangle of 11 mm2 stood 6 mm
+    The mesher now and then puts one vertex of a face far off the face (on one delivered shell a triangle of 11 mm2 stood 6 mm
     outside the solid's own box and read as the shell entering the motor). The solid's exact box, taken from its surfaces and not from any
     mesh, tells: if a vertex lies outside it, the solid is meshed again a little coarser, and triangles that still reach out are dropped."""
     from OCP.Bnd import Bnd_Box
@@ -647,7 +647,7 @@ class Allowance(BaseModel):
     max_depth_mm: float = Field(gt=0.0)
     max_area_mm2: float = Field(gt=0.0)
     # The volume the two share in the original, with a tenth to spare (exact shapes). The depth is the greatest reading over the samples of a
-    # mesh, and on a thread drawn solid it moved from 0.25 to 0.43 mm on rigid copies of one screw (17 Nov 2026: three false failures). Where
+    # mesh, and on a thread drawn solid it moved from 0.25 to 0.43 mm on rigid copies of one screw, which failed three sound parts. Where
     # this is given, a pair that reads deeper than its allowance fails only if it also shares more volume than the original's.
     max_volume_mm3: float | None = Field(default=None, gt=0.0)
 
@@ -1236,7 +1236,7 @@ class FastenersDrivableParams(Layout):
     reach_mm: float = Field(
         default=25.0, gt=0.0
     )  # a driver's length: free run beyond this is not asked
-    # The share of the original's run that must stay free. Not a length: 0.5 mm of slack failed our own proof, where a bearing boss copied to
+    # The share of the original's run that must stay free. Not a length: 0.5 mm of slack failed a sound reference part, where a bearing boss copied to
     # its new place stands 0.8 mm into a 10 mm run; what the check is for is a head that is covered or a path that is shut.
     keep_fraction: float = Field(default=0.8, gt=0.0, le=1.0)
 
@@ -1512,7 +1512,7 @@ class WallsHoldParams(Layout):
     )  # surface of the original with less than ``min_wall_mm`` behind it (its own thin features)
     max_added_mm2: float = Field(ge=0.0)  # how much more of it the delivery may have
     # Screws whose countersinks and tapped holes are in the changed part. Surface within ``beside_screws_mm`` of one is left out, in the
-    # delivery and in the original alike (the original's figure is then measured here and ``thin_area_mm2`` is not used). Added 18 Nov:
+    # delivery and in the original alike (the original's figure is then measured here and ``thin_area_mm2`` is not used):
     # three sound parts with four M4 countersinks read 100 to 150 mm2 of "thin wall" that was only the countersinks' feather edges.
     screws: tuple[int, ...] = ()
     beside_screws_mm: float = Field(default=0.75, gt=0.0)
@@ -1743,7 +1743,7 @@ def newly_unreached_one_tool(
     have: each unreached point is asked of the original too, from the same place. A point on surface the two share (within ``same_mm``)
     that the original's own lines do not reach either is the original's (its side-core feature) and is not counted. Taking the two parts'
     totals apart instead reads the original's 800 mm2 twice on two different meshes, and the difference of those wandered by 20 mm2
-    (28 Nov 2026) on a housing changed in two small places."""
+    on a housing changed in two small places."""
     points, areas, normals = solid.samples_with_normals(solid.lo - 1.0, solid.hi + 1.0)
     tree, before = _ray_tree([solid]), _ray_tree([original])
     hits, cells = vtkPoints(), vtkIdList()
@@ -1829,7 +1829,7 @@ def undrafted_new_wall_area(
     ``straight_bore_radius_mm`` is left out (pilot bores are moulded straight); every other face is cut into triangles for its area, and
     each triangle is a wall when the surface's own normal at the triangle's middle is within ``min_draft_deg`` of square to x.
 
-    The normal is the surface's, not the triangle's: on 28 Nov 2026 a delivered boss that is a cone of exactly 0.7 degrees read 8.3 mm2
+    The normal is the surface's, not the triangle's: a delivered boss that is a cone of exactly 0.7 degrees read 8.3 mm2
     "under 0.3 degrees" by its triangles (thin ones at the cone's end lean as they like), and a sound part failed on it."""
     from OCP.BRep import BRep_Tool
     from OCP.BRepAdaptor import BRepAdaptor_Surface

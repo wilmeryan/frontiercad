@@ -1,8 +1,8 @@
 # The grader is the hard part
 
-A task here is only as good as its checks, and a check is geometry code with meshes,
-sample points, tolerances and a CAD kernel underneath. Each of those failed at some
-point. These are from the whole run of experiments, not only the five tasks.
+A task is only as good as its checks, and a check is geometry code that rests on
+meshes, sample points, tolerances and a CAD kernel. Each of those failed at some point.
+The cases below come from all the experiments, not only the five published tasks.
 
 **Checks that failed sound parts.**
 
@@ -31,8 +31,8 @@ while classifying points finds 0.3 and 43 mm³. The agent's ordinary interferenc
 that Boolean, so the first case is reported apart from the model's score: the fault is
 real, but the model's own tools could not see it.
 
-**What that changed.** Every task now goes through the same list before any attempt,
-and every failure through one more step after.
+**What that changed.** Every task now goes through the same steps before any attempt,
+and every failure is checked once more afterwards.
 
 - A proof part passes with room to spare, and each short cut fails the check it
   should and no other.

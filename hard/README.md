@@ -53,13 +53,14 @@ reworked shell is still made that way, and gives no measure for it.
   part. Only a mould check it has to think of and write itself would show the fault.
 - In six of the seven `made-plain` parts handed in, the shell had gained 89 to 333 mm²
   of surface that no tool reaches, against 75 mm² allowed. Reports often say the
-  features "should" mould, or that it was not measured.
+  features "should" mould, or that it was not measured. Attempt d measured it, said it
+  was probably over the limit, and handed the part in.
 
 <img src="../docs/img/unmouldable.png" alt="A delivered shell with the surface no tool reaches marked in red" width="220" align="right">
 
-The picture shows attempt i of `made-plain`. Red marks the 134 mm² of new surface no
-tool reaches: about 110 mm² in the pocket cut for the roller, the rest beside the motor
-pocket. Grey marks the surface today's shell already has of that kind, which the brief
+The picture shows attempt i of `made-plain`. Red marks the new surface no tool reaches,
+about 130 mm²: some 110 mm² in the pocket cut for the roller, the rest beside the motor
+pocket. Grey marks surface of that kind the original shell already has, which the brief
 excuses.
 
 `actuator-motor-swap-cable` is the same order with the cable clipped along its whole
@@ -68,7 +69,7 @@ longer order adds places to slip.
 
 <br clear="right">
 
-**How far this generalises.** It does not, and that is a finding. The same module,
+**How far this generalises.** Not far, and that is a finding in itself. The same module,
 motor, sentence and checks with the motor sent up instead of down passed 2 of 2, and a
 variant with the motor forced further down passed 2 of 3. Over the whole family Sonnet
 passes about one attempt in three. Claude Opus 5.5 at maximum effort passed 2 of 3 and

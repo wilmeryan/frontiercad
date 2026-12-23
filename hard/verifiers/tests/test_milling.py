@@ -137,7 +137,7 @@ def test_rework_starts_from_the_part_on_the_shelf(write_step: ShapeWriter, tmp_p
 
 
 class TestLoopholes:
-    """What the sliver rule and the grid used to let through. A 60 x 40 x 30 block, cut from above."""
+    """Hollows that the sliver rule and the grid must not let through. A 60 x 40 x 30 block, cut from above."""
 
     SETUP: ClassVar[dict[str, JsonValue]] = {
         "tool_diameter_mm": 6.0,

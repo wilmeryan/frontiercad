@@ -235,7 +235,7 @@ def test_a_round_chamber_with_a_tight_bay_fails() -> None:
     assert not ok(found) and found["sharp_inside_mm"] == pytest.approx(30.0, abs=0.5), found
 
 
-# --- after the reviews of 29 Nov 2026 ---------------------------------------------------------
+# --- cases found in review --------------------------------------------------------------------
 
 
 def faceted_pocket(radius: float, per_circle: int) -> cq.Workplane:

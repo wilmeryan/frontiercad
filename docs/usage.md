@@ -181,7 +181,6 @@ file says so. Grading runs in the grader image; build it first with `make images
 3. Report pass@1 and pass@n together with the model, harness, effort and number of
    attempts, and publish the result file. Say so plainly if you used a harness
    other than the standard one.
-4. To add a result to `baselines/`, open a pull request with the result file.
 
-Please do not publish task content from a held-out set ([access.md](access.md)), and keep the canary string
-([task card](task-card.md#canary-string)) with any benchmark data you store.
+Please do not publish task content from a [held-out set](access.md), and keep the
+[canary string](task-card.md#canary-string) with any benchmark data you store.
