@@ -1,31 +1,37 @@
 # frontiercad
 
-Experiments in evaluating a frontier model on mechanical design, and in what it takes
-to grade that kind of work with a program.
+[![ci](https://github.com/wilmeryan/frontiercad/actions/workflows/ci.yml/badge.svg)](https://github.com/wilmeryan/frontiercad/actions/workflows/ci.yml)
+[![licence](https://img.shields.io/badge/licence-Apache--2.0-blue)](LICENSE)
 
-[Results](#results) · [The two task families](#the-two-task-families) ·
-[Grading](#the-grader-is-the-hard-part) · [What did not work](#what-did-not-make-a-task-hard) ·
-[Try it](#try-it) · [Repository map](#repository-map)
+**Can a frontier model do mechanical design, and can a program tell whether it did?**
 
-An agent gets a design brief and some geometry, writes
-[CadQuery](https://cadquery.readthedocs.io) code in a sandbox, and hands in a STEP file
-or a program. A separate grader checks it with geometric measurements. No model judges
-anything.
+frontiercad gives an AI agent a design brief and some geometry. The agent writes
+[CadQuery](https://cadquery.readthedocs.io) code in a sandbox and hands in a STEP file,
+or a program that produces one. A separate grader measures the result with geometry
+code; no model judges anything.
 
-Three findings:
+![Housings one program produced at five orders it had never seen](docs/img/reducer_orders.png)
+
+[Findings](#findings) · [Results](#results) · [The two task families](#the-two-task-families) ·
+[Grading](#the-grader-is-the-hard-part) · [Try it](#try-it) ·
+[Repository map](#repository-map) · [Limits](#limits)
+
+## Findings
 
 1. **Most ways of making a design task hard do not work.** Claude Sonnet 5.5 passed
-   most of more than twenty task designs. [What did not work →](docs/what-did-not-work.md)
-2. **The failures that remain are narrow.** Five tasks are failed more often than
-   passed, for two reasons, and only one is about design. [The five tasks →](hard/README.md)
+   most of the more than twenty task designs that came before these five.
+   [What did not work →](docs/what-did-not-work.md)
+2. **The failures that remain are narrow.** It fails five tasks more often than it
+   passes them, for two main reasons, and only one of those is about design.
+   [The five tasks →](hard/README.md)
 3. **The grader is the hard part.** Several early "model failures" were faults in the
    checks, and several passes were parts no engineer would accept.
    [Writing the graders →](docs/graders.md)
 
 ## Results
 
-Claude Sonnet 5.5, maximum effort, through Claude Code. Three hours and one hand-in
-per attempt, no feedback from the grader. Each square is one attempt.
+Claude Sonnet 5.5 at maximum effort, run through Claude Code. Each attempt had three
+hours, one hand-in and no feedback from the grader. Each square is one attempt.
 
 ![Every attempt on the five tasks](docs/img/attempts.png)
 
@@ -45,46 +51,50 @@ Every attempt and its failure reason: [hard/README.md](hard/README.md#attempts).
 
 <img src="docs/img/actuator.png" alt="Belt-drive actuator module with the larger motor fitted" width="340" align="right">
 
-A belt-drive actuator from an open-source legged robot: 47 solids, a moulded shell
-round a motor, belts, pulleys and tensioners. The order fits a larger motor (orange),
-adds two tie rods (blue) and a cable clip. The agent hands back the whole module with
-the shell reshaped.
+The assembly is a belt-drive actuator from an open-source legged robot: 47 solids, with
+a moulded shell around a motor, belts, pulleys and tensioners. The change order fits a
+larger motor (orange) and adds two tie rods (blue) and a cable clip. The agent hands
+back the whole module with the shell reshaped to suit.
 
-The larger motor has to move, which swings both belts and moves everything on them.
-Only 8 of 315 scanned layouts clear everything.
+The larger motor has to move. That swings both belts and shifts everything mounted on
+them. Of 315 layouts we scanned, only 8 clear everything.
 
 <br clear="right">
 
 **Why it is hard.** The brief says the shell is two moulded halves, each from a tool
-that opens along one axis, and gives no measure for it. The repairs the swap forces
-are easiest to cut as closed pockets, which neither tool half can form.
+that opens along one axis. On `made-plain` it gives no measure for that. The easiest way
+to make room for the moved parts is to cut closed pockets, which neither tool half can
+form.
 
 ![Why the obvious repair cannot be moulded](docs/img/mould_trap.png)
 
 <img src="docs/img/unmouldable.png" alt="A delivered shell with the surface no tool reaches marked in red" width="200" align="right">
 
-**Why the model failed.** Its own interference, seat and clearance checks read clean
-on such a part. Only a mould check it had to write itself would show the fault. Six
-of seven delivered shells had gained 89 to 333 mm² of surface no tool reaches (red, in
-one of them), against 75 allowed. When it did measure, it measured low. From
-[one failing attempt's report](hard/demo/actuator-motor-swap-made-plain/fail_sonnet_d.rollout.jsonl):
+**Why the model failed.** Interference, seat and clearance checks all read clean on such
+a part. Only a mould check, which the model has to write itself, shows the fault. On
+`made-plain`, six of the seven delivered shells had gained 89 to 333 mm² of surface that
+no tool reaches (red, in one of them), against 75 mm² allowed.
 
-> Un-mouldable surface: my own measure gives about 298 mm², against about 251 mm² for
-> today's shell.
+Measuring the fault did not always mean fixing it.
+[One failing attempt](hard/demo/actuator-motor-swap-made-plain/fail_sonnet_d.rollout.jsonl)
+listed it under "Known problems" and handed the part in anyway:
 
-The exact reading for that part is 89 mm² over, not 47.
+> **Un-mouldable surface:** my own measure gives about 298 mm², against about 251 mm² for
+> today's shell. The reviewer probably also reads about 278 mm² for today's shell, so I am
+> likely over its limit.
+
+By its own measure the part was 47 mm² worse than the original. The grader reads 89 mm².
 
 <br clear="right">
 
 ### A program that designs a part family
 
-![Housings one program produced at the five unseen orders](docs/img/reducer_orders.png)
-
-A foot-mounted gear reducer round a purchased gear set. The agent gets a
+The job is a foot-mounted gear reducer built around a purchased gear set. The agent gets a
 [design guide](hard/tasks/reducer-range-doweled/inputs/DG-07.md), a
 [catalogue](hard/tasks/reducer-range-doweled/inputs/catalogue.md) and three sample
 orders, and hands in a program. The program is run on five orders it never saw, and
-each housing is graded on up to sixteen checks. The picture is one program's output.
+each housing is graded on up to sixteen checks. The picture at the top of this page is
+one program's output.
 
 **Why it is hard.** The brief does not list the checks. When an earlier version did,
 the model copied the list into a test suite and passed first time.
@@ -113,9 +123,14 @@ each of those went wrong at some point. A few of the cases:
 | A pipe support passes | It buckles at 0.76 of the pipe's own weight. Only deflection was checked. |
 | No overlap | The CAD kernel's Boolean returns zero volume for a real 43 mm³ overlap. |
 
-What came out of it is a fixed routine: a proof part and short cuts, a re-grade on a
-finer mesh, a brief-only audit, an adversarial review of the check code, and every
-failure confirmed on the exact solids before it counts.
+Every task now goes through a fixed routine before it is used:
+
+- a proof part has to pass, and known short cuts have to fail;
+- the proof part and one short cut are graded again on a finer mesh, and the verdicts have to hold;
+- a reader with only the brief lists what will be checked, to find gaps in the brief;
+- a second reader attacks the check code, looking for bad parts that pass.
+
+After a run, every failure is confirmed on the exact solids before it counts.
 
 The full account, with the cases where the brief itself is the problem:
 [docs/graders.md](docs/graders.md). The checks: [`hard/verifiers/`](hard/verifiers/frontiercad_hard)
@@ -123,11 +138,17 @@ and [`src/frontiercad/verifiers/`](src/frontiercad/verifiers).
 
 ## What did not make a task hard
 
-Documents with superseded revisions, tight numeric limits, withholding the analysis
-tool (it wrote its own solver), exact manufacturing rules (it rebuilt the checker from
-the brief), planted answers, a human leaderboard, and a whole assembly with every
-check listed. Sonnet passed all of these. Numbers for each:
-[docs/what-did-not-work.md](docs/what-did-not-work.md).
+Sonnet 5.5 coped with all of these:
+
+- requirements spread over documents with superseded revisions;
+- tight numeric limits;
+- no analysis tool (it wrote its own solver);
+- exact manufacturing rules (it rebuilt the checker from the brief);
+- a planted answer in a small search space;
+- a public leaderboard of human designs;
+- a whole assembly with every check listed.
+
+Numbers for each: [docs/what-did-not-work.md](docs/what-did-not-work.md).
 
 ## Try it
 
@@ -150,9 +171,8 @@ make hard-run   TASK=reducer-range-plain MODEL=claude-sonnet-5-5 EFFORT=max
 make hard-score TASK=reducer-range-plain MODEL=claude-sonnet-5-5
 ```
 
-Sandboxes run in local Docker when its daemon is up and on Modal otherwise; `BACKEND=`
-overrides.
-Add `CHECKS=modal` to `hard-demo`, `hard-grade` or `hard-score` to run the checks in
+Sandboxes run in local Docker when its daemon is up and on Modal otherwise; set
+`BACKEND=` to choose. Add `CHECKS=modal` to `hard-demo`, `hard-grade` or `hard-score` to run the checks in
 the grader image on Modal, with no geometry work on your machine.
 
 | To do this | You need |

@@ -186,7 +186,7 @@ def test_a_pin_of_no_catalogue_size_is_not_a_pin() -> None:
     assert find_pins(solids, table) == {0: "ISO 8734 - 4 x 16"}
 
 
-# --- after the gaming review and the brief-only audit of 1 Dec ---------------------------------
+# --- cases found by the gaming review and the brief-only audit ---------------------------------
 
 
 def xcyl(d: float, x0: float, x1: float, y: float, z: float) -> cq.Workplane:

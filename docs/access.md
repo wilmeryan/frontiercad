@@ -1,16 +1,14 @@
-# Held-out task sets
+# Held-out task bundles
 
-There is no held-out task set to request at present. Everything that exists is in this
-repository:
+There is currently no held-out task set. Every task that exists is in this repository:
 
 - the sample task in [`samples/`](../samples);
 - the five hard tasks in [`hard/`](../hard/README.md), published whole with their hidden
   files, as a worked example and not as a held-out measurement.
 
-The environment is built so that a task set can be kept out of public view and handed
-out as bundles, and this page describes how that works for anyone who builds one. If
-you have a question about the tasks or want to talk about a held-out set, write to
-**wilmeryan@gmail.com**.
+The environment also supports private task sets, handed out as bundles. This page
+describes how that works for anyone who builds one. For questions about the tasks or
+about held-out sets, write to **wilmeryan@gmail.com**.
 
 ## How a bundle is checked
 

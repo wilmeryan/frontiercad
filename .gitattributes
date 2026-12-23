@@ -1,2 +1,4 @@
 * text=auto eol=lf
-*.step text eol=lf
+# CAD exchange files are text, but far too long to diff or to count as source.
+*.step text eol=lf -diff linguist-generated
+hard/demo/** linguist-generated
